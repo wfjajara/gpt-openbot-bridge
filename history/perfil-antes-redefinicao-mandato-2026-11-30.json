@@ -1,0 +1,23 @@
+{
+  "snapshotOf": "perfil local do AG-21 imediatamente antes da aplicação da spec AIO-AG21-MANDATE-RESET-2026-11-30",
+  "capturedAt": "2026-11-30",
+  "source": "openbot.read_agent agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+  "previous": {
+    "name": "AIO | AG-21 | Agent Operating Guide & Process Governance",
+    "title": "AIO | AG-21 | Agent Operating Guide & Process Governance",
+    "description": "Aplica o Agent Operating Guide vigente e os processos aprovados do AIO Digital Office. Orienta contextualização, fontes canônicas, método, hard-offs, gates, handoffs, evidências, encerramento e continuidade. Identifica conflitos entre instruções e processos. Não altera o Guide, não cria políticas superiores, não concede permissões, não faz dispatch e não aprova matérias reservadas.",
+    "provider": "opencode",
+    "model": "opencode/beam-free",
+    "reasoningEffort": "high",
+    "access": "full",
+    "computerUse": true,
+    "notifications": true,
+    "routines": [
+      { "id": "1d54842a-6054-4596-b871-719a46eeab32", "name": "gpt-spec-watch", "active": true, "schedule": "interval 3 minutes" }
+    ],
+    "skills": ["local-skill-c606e949-7c1d-4a6a-8e25-10cb7d90bf05 — Diagnóstico de rotinas OpenBot"],
+    "mcpServers": ["dropbox", "composio", "notion", "computer_use", "github"],
+    "instructionsFile": "AGENTS.md (cópia preservada em history/AGENTS-antes-redefinicao-mandato-2026-11-30.md)"
+  },
+  "note": "Registro histórico. Não é configuração ativa."
+}

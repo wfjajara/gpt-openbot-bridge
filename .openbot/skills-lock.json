@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "skills": {
+    "local-skill-c606e949-7c1d-4a6a-8e25-10cb7d90bf05": {
+      "skillId": "local-skill-c606e949-7c1d-4a6a-8e25-10cb7d90bf05",
+      "versionId": "1",
+      "slug": "diagno-stico-de-rotinas-openbot",
+      "name": "Diagnóstico de rotinas OpenBot",
+      "version": 1,
+      "bundleSha256": "fa15d0a55bdbb3d89cea3ef59334f38cd3fea4ea7ba981869ea46df8d5b44904",
+      "receiptId": "ef25c1fd-a695-49c7-a7ad-3ce68d9523e4",
+      "files": {
+        "SKILL.md": "042ba8f73c77b08566b02451c7e1056760da7ec95b4ef14490ada75d38be6edf"
+      },
+      "description": "Diagnostica rotinas e webhooks do OpenBot, localizando a rotina correta entre agentes e validando configuração e execução. Use quando houver dúvida sobre ausência, falha ou configuração de rotinas/webhooks."
+    },
+    "local-skill-41ba8e8d-ff0a-44e6-8dbf-86133e193cb0": {
+      "skillId": "local-skill-41ba8e8d-ff0a-44e6-8dbf-86133e193cb0",
+      "versionId": "1",
+      "slug": "pausa-e-reativac-a-o-segura-de-rotina-ag-21",
+      "name": "Pausa e reativação segura de rotina AG-21",
+      "version": 1,
+      "bundleSha256": "2b0325be61a6f159963d04018d5e7225cef2653d887ff105a788810f98ce70c8",
+      "receiptId": "bf17c1c1-6992-456e-b3e1-792ca1c6771f",
+      "files": {
+        "SKILL.md": "275adc402ec31ed8fab1f2b6c5c88af296a4bbf408aac3d12ce7110ffd9cb87f"
+      },
+      "description": "Pausa ou reativa a rotina `gpt-spec-watch` do AG-21 sem disparar eventos reais nem mexer em credenciais. Exige critério explícito e confirmação antes de qualquer `active:true`. Use quando o usuário pedir para pausar, reativar ou revisar o estado da rotina do AG-21 ou do webhook `gpt-spec-hook`."
+    },
+    "local-skill-1b3d8004-326b-4290-8478-fb9f96f4ed58": {
+      "skillId": "local-skill-1b3d8004-326b-4290-8478-fb9f96f4ed58",
+      "versionId": "1",
+      "slug": "homologac-a-o-event-driven-e-correc-o-es-do-bridge",
+      "name": "Homologação Event-Driven e correções do bridge",
+      "version": 1,
+      "bundleSha256": "8938da385d3283bba11725e9957c4b67d92f85098eb56f85cee56352111299dd",
+      "receiptId": "1715023f-b50a-4f5c-b528-d00af026dfff",
+      "files": {
+        "SKILL.md": "2e51eb92dedbcc2ab6f97538f98645c9aa178cdea20398b1ad2ce629f5d379ea"
+      },
+      "description": "Conduz a homologação da arquitetura Event-Driven OpenBot Communication e acompanha as três correções pendentes do repo `wfjajara/gpt-openbot-bridge`, com critérios de aceite e sem enviar eventos reais. Use quando o usuário pedir homologação, auditoria de correções, checklist de aceite ou status do bridge AIO."
+    }
+  }
+}
