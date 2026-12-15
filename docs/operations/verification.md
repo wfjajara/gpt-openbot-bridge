@@ -1,5 +1,14 @@
 # Verification — gpt-openbot-bridge
 
+## Evidence boundary — reconciliation 2026-12-15
+
+The local gate validates repository structure, JSON syntax/contracts as implemented in `scripts/verify.mjs`, result indexing and unit tests. In particular, current code checks the additive spec fields (`status`, new-spec fields and `execution_target` with legacy allowlists) and result@1 required fields/status. Therefore the older blanket statement below that spec validation is syntax-only is stale and superseded by this clarification.
+
+These checks do **not** execute the OpenBot runtime, start an agent turn, validate a runtime run/turn ID, prove handoff/ACK between agents, or establish the live state of OpenBot UI routines. Unit tests of the local dispatcher/bridge prove only the tested local code paths. They do not prove that an `OPENBOT_DIRECT` spec was executed by OpenBot.
+
+For direct execution acceptance, require the exact spec path + full SHA, declared `execution_target=OPENBOT_DIRECT`, OpenBot agent identity, runtime run/turn ID, recoverable logs/output and matching executor attribution. A result with `executor=AG-21` as the bridge producer is not by itself proof that the named agent's own turn ran.
+
+
 ## Comandos
 
 ```bash
