@@ -1,5 +1,18 @@
 # Architecture — gpt-openbot-bridge
 
+## Execution routing and evidence boundaries — reconciliation 2026-12-15
+
+The bridge has separate transport, acknowledgement, routing, execution and result-publication stages:
+
+1. **Transport:** GitHub Actions sends a signed `agent.spec.updated` event to the configured OpenBot webhook.
+2. **Acknowledgement:** `gpt-spec-hook` validates/acknowledges receipt. HTTP 200/202 and ACK do not mean the requested task ran.
+3. **Target routing:** `execution_target` controls the executor. `OPENBOT_DIRECT` is reserved for an actual OpenBot runtime/agent turn; `ORCA_LOCAL` is eligible for the local fallback dispatcher.
+4. **Local fallback:** current `scripts/dispatch-claim.mjs` separates `orca` and `openbotDirect` queues and never claims `OPENBOT_DIRECT`. It uses a dedicated executor clone, claim ledger and one local OpenCode session for an eligible `ORCA_LOCAL` item. This is not the OpenBot runtime and must not be reported as a direct agent turn.
+5. **Result publication:** the producer records the result pair and append-only STATUS row. Interpret `done` together with executor identity, target, full spec SHA and execution evidence; target mismatch means the requested target remains unsatisfied.
+
+The live `gpt-spec-watch` active state and interval are not inferable from repository code or result publication. A local UI readback recorded `active=1` on 2026-12-13; older text records paused; the interval result says 180 s remained and 60 s was not applied. Current UI state is **NOT VERIFIED** until read back directly.
+
+
 Documento vivo de arquitetura. Decisoes datadas ficam em
 `docs/reports/`; este arquivo descreve o estado atual e o plano adotado.
 
