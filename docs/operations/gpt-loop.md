@@ -1,5 +1,18 @@
 # Loop GPT (web) — protocolo de leitura/escrita
 
+## Execution-target and evidence rule — 2026-12-15
+
+The workflow/webhook path only delivers and acknowledges a spec. A 200/202 or `gpt-spec-hook` ACK does not execute the task. The result path depends on the spec's explicit `execution_target`:
+
+- `OPENBOT_DIRECT`: only the OpenBot runtime/agent turn can satisfy the requested target. Local Orca/OpenCode fallback must not execute it.
+- `ORCA_LOCAL`: the local fallback dispatcher may claim it under its documented guardrails; this is a local executor session, not an OpenBot agent turn.
+- For legacy specs without the field, preserve the compatibility rule in the current verifier/dispatcher; do not infer direct execution from the presence of a result.
+
+When reading `results/STATUS.md`, correlate the result by `spec_path` + `spec_sha`, inspect `executor` and target, and require run/turn IDs and runtime evidence before declaring a direct OpenBot agent functional. A `done` status alone is a producer-reported result, not proof that the requested execution target was met.
+
+The polling interval and active state of `gpt-spec-watch` are external UI state. Repository records conflict (active=1 readback on 2026-12-13 versus older paused text); latest available interval result says 180 s remained and 60 s was not applied. Current live state is **NOT VERIFIED**.
+
+
 Como o ChatGPT gratuito participa do loop sem API paga: o GitHub e a caixa
 de correio dos dois lados. O GPT escreve specs; o OpenBot devolve results;
 o GPT le results. Nenhum conteudo e copiado manualmente entre ferramentas.
