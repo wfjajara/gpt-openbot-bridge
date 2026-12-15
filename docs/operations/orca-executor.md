@@ -1,5 +1,17 @@
 # Executor aguardando no Orca — specs executadas sem o CEO encaminhar link
 
+## Mandatory execution-target boundary — 2026-12-15
+
+This clarification supersedes any generic fallback wording below when it conflicts with a spec's declared `execution_target`:
+
+- `OPENBOT_DIRECT` is never eligible for this Orca/OpenCode executor. Do not claim it, wait 15 minutes and then execute it, or substitute a local turn. The current `scripts/dispatch-claim.mjs` explicitly routes these specs to a separate `openbotDirect` queue and never claims them locally.
+- `ORCA_LOCAL` is the only explicit target eligible for the local fallback path, subject to the dispatcher/claim ledger and all other guardrails.
+- A legacy spec without `execution_target` follows the compatibility rule in the current dispatcher and verifier; do not infer that it requests OpenBot direct execution.
+- Results must identify the actual executor. Local OpenCode/Orca execution must never be described as an OpenBot agent turn.
+
+This is a documentation clarification only; no executor cadence, model, claim logic, permissions or runtime configuration is changed.
+
+
 Desde 2026-12-14 o loop deixou de depender do CEO colar o link da spec no chat:
 uma automação do Orca (**Bridge executor (gpt-openbot-bridge)**, a cada 10 min)
 fica aguardando novas specs em `agents/specs/`, executa dentro dos guardrails

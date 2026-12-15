@@ -1,5 +1,19 @@
 # Contrato de retorno (spec -> result) — v1
 
+## Current execution and result-routing rules — 2026-12-15
+
+This section supersedes older statements in this document that describe one universal result producer or treat the polling routine as the executor for every spec.
+
+- `execution_target=OPENBOT_DIRECT`: execution must occur in the OpenBot runtime by the specified agent/turn. The local dispatcher must not claim or execute it. A result written by AG-21, Orca, OpenCode, or another fallback is **not** evidence that this target was met.
+- `execution_target=ORCA_LOCAL`: eligible for the local fallback dispatcher, subject to its pending-age, claim-ledger, retry, model and guardrail rules. A result must identify the actual executor. This route is not an OpenBot agent turn.
+- Missing `execution_target` on legacy specs follows the compatibility behavior in `scripts/verify.mjs` / dispatcher and must not be silently reinterpreted as `OPENBOT_DIRECT`. New specs must declare the field.
+- Webhook transport, `gpt-spec-hook` ACK, polling, local dispatch, result publication and functional agent execution are separate events. HTTP 200/202 and ACK prove acceptance/validation only.
+- Interpret `status=done` together with `executor`, `spec_path`, full `spec_sha`, `execution_target`, run/turn evidence and artifact. If executor and target disagree, classify as **result received — execution target not satisfied**, not successful functional validation.
+- Current repository evidence does not establish the live UI state of `gpt-spec-watch`; local readback recorded `active=1` on 2026-12-13, while older text says paused. Current state remains **NOT VERIFIED**. The interval adjustment result reports 180 s remained and 60 s was not applied.
+
+The historical role table and ready-to-paste `gpt-spec-watch` appendix below are retained as history; they are not authority to bypass `execution_target` or to claim current UI state. Confirm live settings in the OpenBot UI before changing operational documentation or configuration.
+
+
 Finalizacao do loop em 2026-12-13: a volta do OpenBot deixa de ser arquivo
 solto sem indice e vira protocolo. Este documento e a fonte unica do
 formato de retorno consumido pelo GPT (web) e pelo Orca (comandante local).

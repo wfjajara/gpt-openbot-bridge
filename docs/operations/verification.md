@@ -1,5 +1,14 @@
 # Verification — gpt-openbot-bridge
 
+## Evidence boundary — reconciliation 2026-12-15
+
+The local gate validates repository structure, JSON syntax/contracts as implemented in `scripts/verify.mjs`, result indexing and unit tests. In particular, current code checks the additive spec fields (`status`, new-spec fields and `execution_target` with legacy allowlists) and result@1 required fields/status. Therefore the older blanket statement below that spec validation is syntax-only is stale and superseded by this clarification.
+
+These checks do **not** execute the OpenBot runtime, start an agent turn, validate a runtime run/turn ID, prove handoff/ACK between agents, or establish the live state of OpenBot UI routines. Unit tests of the local dispatcher/bridge prove only the tested local code paths. They do not prove that an `OPENBOT_DIRECT` spec was executed by OpenBot.
+
+For direct execution acceptance, require the exact spec path + full SHA, declared `execution_target=OPENBOT_DIRECT`, OpenBot agent identity, runtime run/turn ID, recoverable logs/output and matching executor attribution. A result with `executor=AG-21` as the bridge producer is not by itself proof that the named agent's own turn ran.
+
+
 ## Comandos
 
 ```bash
@@ -13,7 +22,7 @@ node scripts/verify.mjs     # equivalente direto
 - Arquivos obrigatorios do padrao P1 existem.
 - Docs vivas sem mojibake de acento perdido (`?` literal — classe de defeito
   vista em repos irmaos em 2026-12-12).
-- Toda spec em `agents/specs/*.json` parseia como JSON (sintaxe apenas).
+- Toda spec em `agents/specs/*.json` parseia como JSON; o gate tambem valida `status`, campos obrigatorios das specs novas e `execution_target`, respeitando allowlists legadas.
 - Todo result em `results/*.json` parseia e esta indexado em
   `results/STATUS.md`; results com schema `gpt-openbot-bridge/result@1`
   tambem sao checados em campos obrigatorios + enum de status (contrato em
@@ -26,8 +35,7 @@ node scripts/verify.mjs     # equivalente direto
 - Execucao real do webhook contra o OpenBot (consome a rotina/modelo externo).
 - A orquestracao dentro de `.github/workflows/openbot-spec.yml` (heredoc
   inline, fora do alcance dos testes ate a Fase 1 extrair o sender).
-- Schema semantico das specs (campos obrigatorios) — validacao atual e so
-  sintaxe JSON + limite de 64 KiB do envelope serializado.
+- Semantica de dominio das specs (por exemplo, se o mandato solicitado e valido ou se a execucao ocorreu corretamente) — o gate valida campos estruturais obrigatorios, nao a correcao funcional do pedido nem o runtime.
 - Lado OpenBot (rotinas `gpt-spec-hook`/`gpt-spec-watch`, gravacao de
   `results/`) — produtor externo, nao observavel deste repo (estado lido do
   banco local do OpenBot somente em auditorias pontuais).

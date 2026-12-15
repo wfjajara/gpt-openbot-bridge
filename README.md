@@ -1,11 +1,20 @@
 # GPT–OpenBot bridge
 
+## Operational state reconciliation — 2026-12-15
+
+**Current-state qualification:** repository records disagree about the OpenBot UI state of `gpt-spec-watch`. A local readback on 2026-12-13 records `active=1`; another historical paragraph below says paused. A later result reports the polling interval remained 180 seconds and the requested 60-second change was not applied. No newer direct UI readback is included in this repository snapshot. Therefore the current active/paused state and interval are **NOT VERIFIED**; do not use either historical statement as a live-state assertion.
+
+The channels are distinct: GitHub Actions sends the signed webhook and `gpt-spec-hook` acknowledges/validates; neither HTTP 200/202 nor webhook ACK proves execution. `OPENBOT_DIRECT` requires an actual OpenBot runtime/agent turn; `ORCA_LOCAL` may use the local fallback dispatcher. The current `scripts/dispatch-claim.mjs` explicitly excludes `OPENBOT_DIRECT` from local claims. A polling result or producer ACK alone does not prove that the named agent's own turn ran.
+
+
 Agent specs live in `agents/specs/` as JSON files. A push to `main` that
 changes one of those files triggers `.github/workflows/openbot-spec.yml`.
-The workflow **parses** the JSON (syntax check only — there is no spec
-schema yet), enforces the 64 KiB envelope limit, includes the spec in a
-signed `agent.spec.updated` event, and sends that event to the OpenBot
-webhook (`gpt-spec-hook` routine). See
+The workflow **parses** the JSON and enforces the 64 KiB envelope limit,
+then includes the spec in a signed `agent.spec.updated` event and sends it
+to the OpenBot webhook (`gpt-spec-hook` routine). The local
+`scripts/verify.mjs` gate additionally checks required spec fields,
+including `status`, new-spec fields and `execution_target`, with legacy
+allowlists. See
 [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md)
 for components, the real delivery journey, and the planned evolution.
 
@@ -54,19 +63,18 @@ history for its result. Undelivered events are preserved as a run artifact
 
 ## Delivery channels and current state
 
-This repo owns the **webhook push** channel. The return channel is the
-external OpenBot polling producer (`gpt-spec-watch`), the **sole writer**
-of `results/`; the repo-side code never writes there. Roles, the result@1
-schema and the `results/STATUS.md` index are defined in
+This repo owns the **webhook push** channel. Result publication is
+target-specific: `OPENBOT_DIRECT` must be satisfied by an actual OpenBot
+runtime turn; `ORCA_LOCAL` may use the local fallback dispatcher. The
+historical statement that `gpt-spec-watch` is the sole result producer is
+not current authority. Roles, the result@1 schema and the append-only
+`results/STATUS.md` index are defined in
 [`docs/operations/return-contract.md`](docs/operations/return-contract.md);
 the free-GPT loop protocol is in
 [`docs/operations/gpt-loop.md`](docs/operations/gpt-loop.md) and the local
 Orca commander protocol in
 [`docs/operations/orca-commander.md`](docs/operations/orca-commander.md).
-The producer routine's active/paused state is **external state** (OpenBot
-UI): as of 2026-12-13 `gpt-spec-watch` is paused by the CEO decision and
-its instruction must be replaced with the contract appendix text and the
-routine re-enabled on the OpenBot side for the loop to close.
+Historical UI-state records conflict; see the dated operational reconciliation at the top of this README. Current active/paused state is NOT VERIFIED without a fresh OpenBot UI readback.
 
 Do not include credentials or API keys in agent specs. The workflow sends
 each changed spec to OpenBot, where it is passed to the configured model
