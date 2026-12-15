@@ -1,5 +1,19 @@
 # Backlog operacional - gpt-openbot-bridge
 
+## Operational reconciliation — 2026-12-15
+
+This section is the current triage view; dated entries below remain historical evidence and are not silently rewritten.
+
+- **IMPORTANT — OpenBot UI state unverified:** local readback recorded `gpt-spec-watch active=1` on 2026-12-13, while older README/contract text says paused. No newer direct UI readback is available here. Current active/paused state must remain **NOT VERIFIED**.
+- **IMPORTANT — polling interval unchanged:** the interval-adjustment result reports 180 s remained; the 60 s target was not applied because the configurator was only available in the local UI. No change is evidenced.
+- **IMPORTANT — execution-target separation:** `OPENBOT_DIRECT` must run only in the OpenBot runtime; the current local dispatcher explicitly excludes it. `ORCA_LOCAL` may be processed by the local fallback dispatcher under its own guardrails. Do not use an Orca/AG-21 result to close a direct-runtime task.
+- **IMPORTANT — evidence contract:** ACK/HTTP acceptance, CI pass, unit tests, result publication and direct agent execution are distinct. Require run/turn evidence to close functional agent tests.
+- **BLOCKED — Dependabot alerts:** previous analysis returned HTTP 403; current alert inventory is not verified. Do not broaden permissions as part of this documentation change.
+- **PENDING — direct agent tests:** remain blocked until an official OpenBot runtime/control-plane route can start and inspect the named agents' own turns.
+
+No routine, schedule, agent profile, mandate, permission, secret, workflow or runtime setting is changed by this documentation reconciliation.
+
+
 Documento vivo de pendencias (padrao P1 do `aio-setup-playbook/aiox/repo-structure-standard.md`).
 Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental segura, sem mudanca de produto).
 
