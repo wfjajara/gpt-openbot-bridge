@@ -1,5 +1,12 @@
 # GPT–OpenBot bridge
 
+## Operational state reconciliation — 2026-12-15
+
+**Current-state qualification:** repository records disagree about the OpenBot UI state of `gpt-spec-watch`. A local readback on 2026-12-13 records `active=1`; another historical paragraph below says paused. A later result reports the polling interval remained 180 seconds and the requested 60-second change was not applied. No newer direct UI readback is included in this repository snapshot. Therefore the current active/paused state and interval are **NOT VERIFIED**; do not use either historical statement as a live-state assertion.
+
+The channels are distinct: GitHub Actions sends the signed webhook and `gpt-spec-hook` acknowledges/validates; neither HTTP 200/202 nor webhook ACK proves execution. Results may be produced by the OpenBot polling path for `OPENBOT_DIRECT`, or by the local fallback dispatcher for eligible `ORCA_LOCAL` specs. The current `scripts/dispatch-claim.mjs` explicitly excludes `OPENBOT_DIRECT` from local claims. See the execution-target rules in the return contract and architecture docs.
+
+
 Agent specs live in `agents/specs/` as JSON files. A push to `main` that
 changes one of those files triggers `.github/workflows/openbot-spec.yml`.
 The workflow **parses** the JSON (syntax check only — there is no spec
@@ -63,10 +70,7 @@ the free-GPT loop protocol is in
 [`docs/operations/gpt-loop.md`](docs/operations/gpt-loop.md) and the local
 Orca commander protocol in
 [`docs/operations/orca-commander.md`](docs/operations/orca-commander.md).
-The producer routine's active/paused state is **external state** (OpenBot
-UI): as of 2026-12-13 `gpt-spec-watch` is paused by the CEO decision and
-its instruction must be replaced with the contract appendix text and the
-routine re-enabled on the OpenBot side for the loop to close.
+Historical UI-state records conflict; see the dated operational reconciliation at the top of this README. Current active/paused state is NOT VERIFIED without a fresh OpenBot UI readback.
 
 Do not include credentials or API keys in agent specs. The workflow sends
 each changed spec to OpenBot, where it is passed to the configured model
