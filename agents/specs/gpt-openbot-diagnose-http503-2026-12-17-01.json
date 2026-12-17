@@ -1,0 +1,41 @@
+{
+  "id": "gpt-openbot-diagnose-http503-2026-12-17-01",
+  "version": 1,
+  "created_at": "2026-12-17T14:00:00-04:00",
+  "status": "requested",
+  "purpose": "Diagnóstico técnico exclusivamente read-only do HTTP 503 no canal GPT → OpenBot Bridge, solicitado pelo CEO.",
+  "execution_target": "OPENBOT_DIRECT",
+  "request": {
+    "title": "Diagnóstico read-only — endpoint receptor OpenBot HTTP 503",
+    "context": {
+      "repository": "wfjajara/gpt-openbot-bridge",
+      "spec_path": "agents/specs/gpt-openbot-ping-chatgpt-2026-12-16-01.json",
+      "commit": "43d7858d43ae3d7af90cd23a48fe61f0ffbc187a",
+      "failed_delivery_workflow_run": "50126126550",
+      "failed_delivery_job_log_time_utc": "2026-12-17T18:27:11Z",
+      "observed_error": "OpenBot rejected the delivery with HTTP 503; attempts: 3.",
+      "preserved_artifact": "https://github.com/wfjajara/gpt-openbot-bridge/actions/runs/50126126550/artifacts/17150470718"
+    },
+    "objective": "Identificar a causa do HTTP 503 e determinar se o endpoint receptor está saudável e se o evento original foi recebido, registrado, rejeitado ou descartado.",
+    "checks": [
+      "Verificar estado/health do endpoint webhook receptor, sem expor URL privada, tokens ou secrets.",
+      "Verificar a rotina receptora responsável por eventos gpt-spec-watch e AG-21.",
+      "Consultar logs em torno de 2026-12-17T18:27:11Z e correlacionar com o commit informado.",
+      "Determinar se o 503 decorreu de indisponibilidade, exceção do handler, gateway/proxy, sobrecarga, quota/limitação, manutenção ou outra causa comprovável.",
+      "Verificar se o evento associado ao commit 43d7858d43ae3d7af90cd23a48fe61f0ffbc187a foi recebido, registrado, rejeitado, descartado ou permaneceu pendente.",
+      "Verificar existência de fila de eventos pendentes/falhos.",
+      "Verificar, sem executar tarefas ou alterar configurações, se o canal local Orca → OpenBot via CLI continua funcional."
+    ],
+    "restrictions": "READ-ONLY. Não alterar código, configurações, secrets, tokens, agentes, rotinas, permissões ou serviços. Não reiniciar serviços. Não executar replay, não reenviar evento, não criar outra spec e não realizar correções. Não imprimir credenciais nem dados privados. Não executar tarefas externas. A única escrita permitida é o relatório desta solicitação no contrato gpt-openbot-bridge/result@1: criar results/<basename>-<spec_sha8>.json e .md e acrescentar uma linha append-only em results/STATUS.md.",
+    "deliverables": [
+      "Causa provável ou confirmada do HTTP 503, com evidências.",
+      "Estado do endpoint e da rotina receptora.",
+      "Situação do evento original e da fila.",
+      "Estado do canal Orca → OpenBot CLI, se verificável sem efeitos colaterais.",
+      "Horários, logs e identificadores de correlação disponíveis.",
+      "Correção recomendada, sem aplicá-la.",
+      "Condições necessárias para autorizar replay seguro."
+    ],
+    "completion_criteria": "Relatório de diagnóstico read-only registrado com evidências suficientes para decidir os próximos passos. Diagnóstico concluído não significa problema corrigido."
+  }
+}
