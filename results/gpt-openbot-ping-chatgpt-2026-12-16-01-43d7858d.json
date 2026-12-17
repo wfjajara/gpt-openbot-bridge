@@ -1,0 +1,27 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "gpt-openbot-ping-chatgpt-2026-12-16-01",
+  "spec_path": "agents/specs/gpt-openbot-ping-chatgpt-2026-12-16-01.json",
+  "spec_sha": "43d7858d43ae3d7af90cd23a48fe61f0ffbc187a",
+  "delivery_id": "polling-2026-12-17T19:28:00.000Z",
+  "status": "done",
+  "summary": "GPT -> OpenBot recebido e processado via polling (gpt-spec-watch / AG-21) para commit 43d7858d.",
+  "evidence": {
+    "confirmation": "GPT → OpenBot recebido e processado",
+    "origin_confirmed": "Spec version 2 (commit 43d7858d43ae3d7af90cd23a48fe61f0ffbc187a) em wfjajara/gpt-openbot-bridge recebida via polling apos HTTP 503 no canal webhook (run 50126126550 em 2026-12-17T18:27:11Z).",
+    "receiving_routine": "gpt-spec-watch (polling, routineId 1d54842a-6054-4596-b871-719a46eeab32); canal webhook gpt-spec-hook falhou com HTTP 503 no GitHub Actions run 50126126550.",
+    "processing_agent": "AG-21 | GitHub Integration & Communication Agent (agent-86cc7020-dba8-4ef1-9dbc-63a094555756)",
+    "native_execution_id": "eb4bae0e-dbde-4b7c-a567-d0f3d85be4e1",
+    "spec_path": "agents/specs/gpt-openbot-ping-chatgpt-2026-12-16-01.json",
+    "spec_sha": "43d7858d43ae3d7af90cd23a48fe61f0ffbc187a",
+    "received_at_utc": "2026-12-17T19:28:00Z",
+    "finished_at_utc": "2026-12-17T19:30:00Z",
+    "quota_notes": "Sem erro de quota nesta execucao; ops-status reportou quota=44 nos ultimos 60m no ambiente geral."
+  },
+  "artifacts": [
+    "results/gpt-openbot-ping-chatgpt-2026-12-16-01-43d7858d.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-17T19:28:00Z",
+  "finished_at": "2026-12-17T19:30:00Z"
+}
