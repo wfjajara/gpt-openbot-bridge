@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/gpt-openbot-ping-chatgpt-2026-12-16-01.json",
+  "spec_sha": "43d7858d43ae3d7af90cd23a48fe61f0ffbc187a",
+  "spec_sha8": "43d7858d",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-17T19:29:19.519Z",
+  "updated_at": "2026-12-17T19:29:19.519Z"
+}
