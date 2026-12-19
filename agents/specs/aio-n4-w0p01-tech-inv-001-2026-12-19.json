@@ -1,0 +1,61 @@
+{
+  "id": "aio-n4-w0p01-tech-inv-001-2026-12-19",
+  "version": 1,
+  "created_at": "2026-12-19T19:17:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Solicitação explícita do CEO nesta conversa em 2026-12-19: enviar a ordem técnica AIO-N4-W0P01-TECH-INV-001 ao OpenBot. O escopo READ-ONLY já havia sido aprovado pelo CEO.",
+  "approval_scope": "Somente investigação documental/técnica READ-ONLY dos gaps P01-G05, G09, G15 e G17, conforme a ordem referenciada. Nenhuma alteração no repositório-alvo, configuração, branch, permissões, ambiente ou integração. A única escrita permitida é o retorno desta spec no contrato existente results/ do repositório gpt-openbot-bridge.",
+  "execution_target": "OPENBOT_DIRECT",
+  "purpose": "Transmitir ao OpenBot, pelo fluxo oficial de specs, a ordem AIO-N4-W0P01-TECH-INV-001 para investigação READ-ONLY dos gaps W0-P01 G05, G09, G15 e G17.",
+  "references": {
+    "technical_order": "https://github.com/wfjajara/aio-digital-office/blob/fix/w0-p01-tech-order-main-placement-2026-12-17/docs/operations/W0-P01-TECHNICAL-INVESTIGATION-ORDER-2026-12-17.md",
+    "target_repository": "wfjajara/aio-digital-office",
+    "target_branch": "fix/w0-p01-tech-order-main-placement-2026-12-17",
+    "original_commit": "3cbe02c932f97cbeb12513b94a61b1240818d83a",
+    "correction_commit_on_main": "894a8006fd2c6467fa18a10916de080afd38229f",
+    "preserved_blob_sha": "78607fcc4261ba42922da0f75f4ca5b9accac941",
+    "notion_agent_operating_guide": "https://app.notion.com/p/410fd84ad7778106974bcde88ff124f5",
+    "notion_transition_decision": "https://app.notion.com/p/435fd84ad77781d8b15cfbf16ef171df",
+    "notion_master_index": "https://app.notion.com/p/409fd84ad77781038307e25aa2d8655f",
+    "notion_deduplicated_backlog": "https://app.notion.com/p/409fd84ad77781628ee0c3bc87f0887b"
+  },
+  "request": {
+    "title": "Investigar READ-ONLY os gaps W0-P01 G05, G09, G15 e G17",
+    "objective": "Executar a primeira passagem de investigação da ordem técnica AIO-N4-W0P01-TECH-INV-001. Recuperar fontes e evidências reais, reconciliar o estado documental com o repositório e identificar precisamente o que está comprovado, parcial, ausente ou bloqueado.",
+    "instructions": [
+      "Leia integralmente a ordem técnica referenciada antes de iniciar.",
+      "Confirme que o arquivo está presente na branch isolada indicada e registre o commit/blob observado; não altere a branch.",
+      "Consulte o Agent Operating Guide e as fontes Notion referenciadas quando o acesso estiver disponível. Se não houver acesso, declare a limitação; não substitua por suposições.",
+      "Investigue separadamente P01-G05, G09, G15 e G17, preservando IDs, versões, datas, fontes, conflitos e incertezas.",
+      "G05: inventarie papéis, mandatos, owners, custodians, SoR/System Owners e evidências existentes; não nomeie pessoas nem conceda autoridade.",
+      "G09: inventarie Portal/M01/AIO Hub, BOC-01/02, T02-01..12, pareceres técnicos/Security e SoRs. Classifique cada T02 como documental/read-only, efeito externo, mutante ou não determinado. Não execute testes nesta primeira passagem.",
+      "G15: reconcilie M11, X-06, releases, compatibilidade, proveniência de artefatos, QA, owners/reviewers e critérios de aceite. Diferencie artefato referido, localizado, recuperado e efetivamente verificado.",
+      "G17: inventarie evidências, readbacks, artefatos, hashes e cadeia de custódia. Calcule hash somente de bytes reais acessíveis; não invente hashes nem trate texto de readback como atestação independente.",
+      "Compare os achados com a ordem e os registros existentes. Registre divergências e evidências contrárias; não promova status por inferência.",
+      "Entregue relatório por gap com: fontes consultadas, evidências e links, comandos/consultas read-only executados, resultado, cobertura/limitações, risco, dependências, perguntas abertas e próxima ação recomendada."
+    ],
+    "restrictions": [
+      "READ-ONLY no repositório wfjajara/aio-digital-office e em todos os sistemas/fonte consultados.",
+      "Não editar/criar/remover arquivos no repositório-alvo; não criar branches, commits, PRs ou merges; não alterar main.",
+      "Não modificar configurações, agentes, rotinas, permissões, secrets, tokens, webhooks, endpoints, rede, serviços ou ambientes.",
+      "Não executar testes, QA, replay, dispatch de outras tarefas, comandos mutantes ou operações com efeitos externos nesta primeira passagem.",
+      "Não realizar nomeações, grants, contatos, compartilhamentos, gastos, instalações, deploys ou alterações de produção.",
+      "Não utilizar Neon.",
+      "Não registrar nem revelar credenciais, tokens, secrets, dados pessoais ou conteúdo sensível.",
+      "Não declarar qualquer gap fechado, aprovado, implementado, testado, verificado ou sincronizado sem evidência específica."
+    ],
+    "allowed_mutations": [
+      "Somente gravar o relatório de retorno desta spec no contrato existente gpt-openbot-bridge/result@1: par JSON/Markdown em results/ e uma linha append-only em results/STATUS.md, pelo mecanismo/helper já estabelecido."
+    ],
+    "acceptance_criteria": [
+      "A ordem técnica e a branch isolada foram lidas e identificadas corretamente.",
+      "Os quatro gaps G05, G09, G15 e G17 têm achados separados e rastreáveis.",
+      "Cada afirmação material aponta para fonte ou é explicitamente marcada como não verificada/inferência.",
+      "Nenhuma alteração ocorreu no repositório-alvo ou nos sistemas investigados.",
+      "O retorno contém relatório, limitações, evidências e próxima ação por gap.",
+      "O resultado está correlacionado ao spec_path e spec_sha no results/STATUS.md."
+    ],
+    "completion_criteria": "Investigação documental READ-ONLY concluída e relatório registrado no contrato de retorno. Isso não fecha os gaps nem autoriza implementação, testes, mudanças de configuração ou promoção de maturidade."
+  }
+}
