@@ -1,0 +1,49 @@
+{
+  "id": "ns-log-notion-raw-access-diagnostic-orca-2026-12-21",
+  "version": 1,
+  "created_at": "2026-12-22T00:04:13.293Z",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Solicitação expressa do CEO nesta conversa: enviar ao Orca para verificar se é possível executar o diagnóstico e recuperar os blocos brutos do Notion, pois o CEO não pode executar comandos localmente agora. Escopo somente leitura; nenhuma alteração de configuração foi autorizada.",
+  "execution_target": "ORCA_LOCAL",
+  "priority": "URGENTE",
+  "owner": "Orca Dev / OpenCode",
+  "purpose": "Diagnosticar pelo ambiente local já conectado ao Orca/OpenCode se existe caminho seguro e autorizado para recuperar a sequência bruta e paginada de blocos das páginas Notion NS-LOG, NS-LOCK e backup, e determinar por que o último runner falhou antes de iniciar a execução. Confirmar também recebimento e retorno pelo canal operacional existente.",
+  "request": {
+    "title": "NS-LOG — diagnóstico local de acesso a blocos brutos Notion e saúde do canal Orca",
+    "context": "O GPT já confirmou que gpt-openbot-bridge possui polling gpt-spec-watch e que uma spec anterior enviada pelo ChatGPT foi recebida e processada por AG-21. A execução ORCA_LOCAL mais recente conhecida, spec openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16 SHA8 bb72820e, falhou em 2026-12-21T05:04:49Z antes de iniciar o OpenCode, com erro 'OpenCode permission configuration could not be verified; refusing to run: verification command did not complete cleanly'. O usuário não consegue executar comandos localmente neste momento e pediu expressamente que Orca verifique a possibilidade. O conector Notion do GPT retorna Markdown renderizado, sem ferramenta de block-children paginada exposta. O NS-1.3 exige fail-closed; não reconstruir hashes a partir do Markdown.",
+    "tasks": [
+      "1. Anti-duplicidade: inspecionar o próprio estado do executor, fila, task IDs, correlation IDs, specs e resultados existentes para esta recuperação. Reutilizar qualquer execução já existente; não duplicar nem cancelar tarefas ativas.",
+      "2. Confirmar que esta spec foi recebida pelo canal ORCA_LOCAL. Informar spec_path, SHA completo calculado pelo executor, delivery_id/correlation_id/task_id, rotina/agente receptor, horários UTC e estado real. Distinguir RECEIVED, STARTED e COMPLETED.",
+      "3. Diagnosticar a falha pré-execução: sem alterar nada, executar e registrar stdout, stderr, exit code e duração de 'where.exe opencode', 'opencode --version' e 'opencode debug agents --standalone'. Não imprimir tokens, secrets, conteúdo de .env ou valores de variáveis sensíveis. Se a verificação reproduzir a falha, identificar se foi PATH/binário, timeout, CLI/configuração ou outro motivo com evidência.",
+      "4. Verificar o runtime local e os mecanismos já existentes para acesso ao Notion: ferramentas/SDKs instalados, integração MCP já configurada, bibliotecas Notion já presentes e nomes de variáveis de ambiente apenas por presença/ausência (nunca valores). Não instalar pacotes, não fazer login, não criar tokens, não acessar secrets e não presumir que a autorização documental altera as políticas do runner.",
+      "5. Inspecionar a política efetiva do AIO Agent Bridge/OpenCode para MCP. Confirmar a regra mcp.use e o bloqueio de ferramentas. Não alterar allowlists, políticas, grants, permissões, configurações, secrets ou código.",
+      "6. Determinar se existe uma via local já autorizada para listar blocos de páginas Notion com paginação completa (has_more/next_cursor) e retornar os blocos brutos. Se existir, demonstrar somente com leitura mínima e sem modificar páginas. Se não existir, explicar exatamente qual componente/credencial/permissão ausente impede a leitura. Não tentar contornar o deny do runner.",
+      "7. Páginas-alvo para avaliar viabilidade (não é necessário extrair o conteúdo completo nesta etapa): NS-LOG 411fd84a-d777-818c-8cd0-e7368418f3fa; NS-LOCK 411fd84a-d777-81f9-8740-ffaa573e9b57; AUDITORIAS DO NOTION 411fd84a-d777-813d-877a-fa9d6149b44e; backup NS-LOG 42efd84a-d777-81bc-9325-c8a8fd2b8934; NS-1.3 v0.2 411fd84a-d777-814a-a171-c883bace5abe.",
+      "8. Entregar uma decisão de viabilidade: POSSÍVEL AGORA, POSSÍVEL APÓS AJUSTE, ou BLOQUEADO. Se depender de alteração de política, código, credencial ou permissão, não aplicar; listar o caminho mínimo, arquivos/linhas/identificadores exatos, risco, escopo, rollback e a aprovação específica necessária.",
+      "9. Retornar evidência JSON+Markdown pelo contrato existente results/ e acrescentar uma linha append-only em results/STATUS.md. Não atualizar Notion; o GPT fará a reconciliação documental após o retorno."
+    ],
+    "execution_rules": {
+      "permitted": "Somente leitura, diagnóstico local, inspeção de políticas e dependências existentes, comandos de versão/diagnóstico sem mutação, teste mínimo de leitura se já houver caminho autorizado, coleta de stdout/stderr/exit code sanitizados e relatório.",
+      "prohibited": "Não editar código, arquivos de configuração, policies, allowlists, MCPs, agentes, rotinas, secrets, tokens, credenciais, grants ou permissões. Não instalar/baixar pacotes. Não criar integrações ou tokens. Não contornar políticas. Não escrever no Notion. Não criar/alterar/excluir dados. Não fazer chamadas de modelo pagas, consumir créditos pagos, publicar, fazer merge ou deploy.",
+      "safety": "Não exibir valores de variáveis sensíveis, tokens, cookies, headers de autorização, conteúdo de .env ou dados pessoais. Em caso de qualquer necessidade de alteração, parar e preparar proposta com diff mínimo e rollback."
+    },
+    "deliverables": [
+      "Confirmação de recebimento e estado real da spec, com task_id/correlation_id/delivery_id.",
+      "Diagnóstico da falha pré-execução com comandos, stdout/stderr sanitizados, exit codes e duração.",
+      "Matriz das vias Notion disponíveis: MCP, SDK/API local, ferramentas instaladas e política efetiva.",
+      "Prova mínima de leitura bruta paginada, se possível sem alteração e sem ampliar permissões; caso contrário, bloqueio preciso.",
+      "Veredito POSSÍVEL AGORA / POSSÍVEL APÓS AJUSTE / BLOQUEADO.",
+      "Se bloqueado por ajuste, coordenadas exatas: repositório, branch, arquivo, linhas/trecho, permissão necessária, menor diff, risco, rollback e aprovação requerida.",
+      "Resultado JSON+Markdown em results/ e atualização append-only de results/STATUS.md."
+    ],
+    "acceptance_criteria": "A spec tem retorno correlacionável e readback no índice. A falha do runner é explicada com evidência ou permanece explicitamente não diagnosticada. A viabilidade de recuperar blocos brutos Notion é classificada sem inferências. Nenhuma configuração, permissão, segredo, agente, dado ou página é alterado."
+  },
+  "restriction": "Esta tarefa é exclusivamente diagnóstica e read-only. A autorização do CEO para ler/gravar/remover conteúdo documental não autoriza alterações no envelope de segurança do Orca/OpenCode. Se houver necessidade de ampliar mcp.use ou mudar qualquer permissão/configuração, parar e solicitar aprovação específica com coordenadas exatas.",
+  "reporting": {
+    "spec_id": "ns-log-notion-raw-access-diagnostic-orca-2026-12-21",
+    "return_path": "results/",
+    "status_index": "results/STATUS.md",
+    "return_contract": "gpt-openbot-bridge/result@1"
+  }
+}
