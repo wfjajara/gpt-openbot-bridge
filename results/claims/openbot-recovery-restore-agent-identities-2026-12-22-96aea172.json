@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/openbot-recovery-restore-agent-identities-2026-12-22.json",
+  "spec_sha": "96aea1725e46d366e650ec5491d8378b607ba63d",
+  "spec_sha8": "96aea172",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-22T21:48:24.660Z",
+  "updated_at": "2026-12-22T21:48:24.660Z"
+}
