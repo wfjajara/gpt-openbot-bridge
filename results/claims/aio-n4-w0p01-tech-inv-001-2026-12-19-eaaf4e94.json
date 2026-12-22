@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/aio-n4-w0p01-tech-inv-001-2026-12-19.json",
+  "spec_sha": "eaaf4e94daf92b836eee3e6f8e3a8e04913d3ecf",
+  "spec_sha8": "eaaf4e94",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-22T22:11:43.505Z",
+  "updated_at": "2026-12-22T22:11:43.505Z"
+}
