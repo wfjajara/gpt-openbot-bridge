@@ -1,0 +1,25 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "fase3-restauracao-operacional-ag21-e-gpt-spec-watch-2026-12-22",
+  "spec_path": "agents/specs/fase3-restauracao-operacional-ag21-e-gpt-spec-watch-2026-12-22.json",
+  "spec_sha": "b810be3dc915f84d17bbd2fa9d15f3a8eaa08e2e",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-22T21:45:00Z",
+  "status": "failed",
+  "summary": "Fase 3 não executável: OPENBOT_TOKEN não configurado no ambiente do executor. Sem token, não há acesso ao runtime OpenBot (list_agents, list_routines, mutações de identidade/rotina). Spec tem approved_by_ceo=true e execution_target=OPENBOT_DIRECT, mas o ambiente de execução não tem credenciais para operar no OpenBot. Stop condition atingido: 'OpenBot runtime/tools unavailable or no write access to the exact target agent/routine.' Nenhuma mutação realizada.",
+  "evidence": {
+    "claim_commit": "5f6a786",
+    "openbot_token_present": false,
+    "stop_condition": "OpenBot runtime/tools unavailable or no write access to the exact target agent/routine",
+    "approved_by_ceo": true,
+    "execution_target": "OPENBOT_DIRECT",
+    "target_agent_id": "agent-a92ed2e9-c0cc-41e7-a252-64afacbfa29f",
+    "target_routine_id": "1d54842a-6054-4596-b871-719a46eeab32",
+    "no_mutations_performed": true
+  },
+  "artifacts": [
+    "results/fase3-restauracao-operacional-ag21-e-gpt-spec-watch-2026-12-22-b810be3d.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-22T22:30:00Z",
+  "finished_at": "2026-12-22T22:35:00Z"
+}
