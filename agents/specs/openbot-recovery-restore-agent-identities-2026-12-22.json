@@ -1,0 +1,172 @@
+{
+  "id": "openbot-recovery-restore-agent-identities-2026-12-22",
+  "version": 1,
+  "created_at": "2026-12-22T09:30:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Solicitação expressa do CEO nesta conversa: recuperar a configuração documental dos agentes após reinstalação do OpenBot e encaminhar a recuperação ao AG-21 pelo canal GitHub ↔ OpenBot.",
+  "execution_target": "OPENBOT_AG21",
+  "purpose": "Recuperar e reconciliar nomes funcionais, IDs, perfis, responsabilidades, limites, Skills e rotinas dos agentes existentes no OpenBot reinstalado, usando fontes canônicas existentes sem criar agentes duplicados nem sobrescrever configurações indiscriminadamente.",
+  "request": {
+    "title": "OpenBot — recuperação pós-reinstalação dos agentes AIO",
+    "recipient": {
+      "code": "AG-21",
+      "id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+      "approved_role": "GitHub Integration & Communication Agent"
+    },
+    "context": "O CEO informou que desinstalou e reinstalou o OpenBot. A instalação recuperou agentes, mas seus nomes aparecem genéricos e as configurações funcionais aparentemente não foram restauradas. Existem registros no Notion com inventário, perfis individuais, organização, Skills e especificações anteriores. Dropbox foi pesquisado por 'OpenBot' e não retornou resultados nesta busca. Não presumir perda total nem presumir que os IDs atuais correspondem aos IDs históricos sem readback.",
+    "sources": [
+      {
+        "name": "AIO-AGENT-REGISTRY-001 — Inventário Documental Inicial de Agentes e Capacidades v0.1",
+        "url": "https://app.notion.com/p/409fd84ad777814bb88bef6e9231ce3c"
+      },
+      {
+        "name": "AIO_HUB_AGENT_ORGANIZATION_v3.0",
+        "url": "https://app.notion.com/p/409fd84ad77781939a3cc3bad4a4138d"
+      },
+      {
+        "name": "ENT-03 — Shared Skills Library & Agent Mapping",
+        "url": "https://app.notion.com/p/425fd84ad777811e92c5d0ff919a17ae"
+      },
+      {
+        "name": "ENT-05 — OpenBot Configuration, Transport & Validation Matrix",
+        "url": "https://app.notion.com/p/425fd84ad77781c0843ecf9b26144bbc"
+      },
+      {
+        "name": "Agent Operating Guide v0.0.6",
+        "url": "https://app.notion.com/p/410fd84ad7778106974bcde88ff124f5"
+      },
+      {
+        "name": "AG-01 — AIO Digital CEO",
+        "url": "https://app.notion.com/p/425fd84ad7778194bebdfc4b2652b15d"
+      },
+      {
+        "name": "AG-02 — Chief of Staff",
+        "url": "https://app.notion.com/p/425fd84ad777811194a2c4595738b0c0"
+      },
+      {
+        "name": "AG-04 — Chief Solution Architect",
+        "url": "https://app.notion.com/p/425fd84ad777816ab596c41e76503e78"
+      },
+      {
+        "name": "AG-05 — Enterprise & Ecosystem Architect",
+        "url": "https://app.notion.com/p/425fd84ad77781158a85e24be8c734a6"
+      },
+      {
+        "name": "AG-06 — Integration & Interoperability Architect",
+        "url": "https://app.notion.com/p/425fd84ad7778197b722d7b68b51af92"
+      },
+      {
+        "name": "AG-08 — Program & Project Management Director",
+        "url": "https://app.notion.com/p/425fd84ad77781f584e1ecb953230f60"
+      },
+      {
+        "name": "AG-09 — Document & Institutional Reconciliation",
+        "url": "https://app.notion.com/p/425fd84ad77781dcafb2dbabf3035bae"
+      },
+      {
+        "name": "AG-17 — Independent Assurance & Auditor",
+        "url": "https://app.notion.com/p/425fd84ad77781408bb1cfd66ae1efef"
+      },
+      {
+        "name": "AG-21 — GitHub Integration & Communication Agent (mandate update 2026-11-30)",
+        "url": "https://app.notion.com/p/425fd84ad77781e39adcc8433e475b20"
+      },
+      {
+        "name": "AG-ORCH — Central Orchestrator",
+        "url": "https://app.notion.com/p/425fd84ad77781c09d91f4ddcff92666"
+      },
+      {
+        "name": "Previous approved ten-agent configuration request (spec v2)",
+        "url": "https://github.com/wfjajara/gpt-openbot-bridge/blob/main/agents/specs/openbot-finalizar-configuracao-dez-agentes-aio-2026-12-16.json"
+      }
+    ],
+    "historical_roster": [
+      {
+        "code": "AG-01",
+        "id": "agent-0512d340-7f34-41af-9b5b-eaad34e7a7f8",
+        "name": "AIO Digital CEO"
+      },
+      {
+        "code": "AG-02",
+        "id": "agent-9391058a-1def-4677-b21d-4120cc3d40cb",
+        "name": "Chief of Staff"
+      },
+      {
+        "code": "AG-04",
+        "id": "agent-e6fbad16-922b-4efa-b4be-99aae729da6a",
+        "name": "Chief Solution Architect"
+      },
+      {
+        "code": "AG-05",
+        "id": "agent-73949c74-6b9c-4ff1-9ffb-573d6fe0b800",
+        "name": "Enterprise & Ecosystem Architect"
+      },
+      {
+        "code": "AG-06",
+        "id": "agent-397103c7-9a6e-480e-aaeb-a6b9a3dffb5f",
+        "name": "Integration & Interoperability Architect"
+      },
+      {
+        "code": "AG-08",
+        "id": "agent-ddc7b0dc-404d-4dcb-8047-acf713bc4197",
+        "name": "Program & Project Management Director"
+      },
+      {
+        "code": "AG-09",
+        "id": "agent-7ed10491-1c88-4c9b-a6a4-16656e52ff80",
+        "name": "Document & Institutional Reconciliation"
+      },
+      {
+        "code": "AG-17",
+        "id": "agent-ebe72e02-d02a-42ac-b3c9-96407ab58726",
+        "name": "Independent Assurance & Auditor"
+      },
+      {
+        "code": "AG-21",
+        "id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+        "name": "GitHub Integration & Communication Agent"
+      },
+      {
+        "code": "AG-ORCH",
+        "id": "agent-421b6021-27cc-4b3d-a239-90a6e24c182a",
+        "name": "Central Orchestrator"
+      }
+    ],
+    "task": [
+      "1) Confirm receipt of this request and return correlation/message ID, timestamp, and current processing status. Do not treat webhook delivery/queued as proof of agent receipt.",
+      "2) Perform a READ-ONLY inventory of the currently installed OpenBot agents. Capture each current agent ID, current display name, status, profile/instructions presence, assigned Skills, routines/schedules, tools, permissions, provider/model settings and available metadata. Do not expose secrets or tokens.",
+      "3) Reconcile current IDs against the ten historical IDs above. Preserve all IDs. For each match, record confidence and evidence. If IDs differ or identity cannot be proven, do not guess; report unmatched current and historical agents separately.",
+      "4) Read the linked Notion source profiles and matrices. Extract the intended functional display name, mandate, responsibilities, deliverables, limits, escalation rules, language, compatible existing Skills, and routine requirements. Preserve document maturity: some individual profiles are v0.1-DRAFT and are not automatically fully approved configurations.",
+      "5) Produce a current-vs-historical recovery matrix for all ten agents: current ID/name, historical ID, matched identity, intended functional name, profile source, missing/retained instructions, Skills, routines, tools/permissions, and evidence status.",
+      "6) For exact ID matches only, prepare the minimal restoration plan for names and profile/instruction content from canonical sources. Do not apply writes until the read-only matrix is complete and the canonical profile's approval status is clear. Do not infer approval from a DRAFT profile.",
+      "7) Skills: inspect only Skills already present in the restored installation and the canonical ENT-03 library. Map existing compatible Skills to agents; do not install, download, create, edit or delete Skills. Record missing Skills as gaps.",
+      "8) Routines: inventory all surviving routines and schedules first. Recover/document historical routine definitions where evidence exists. Preserve existing routines and avoid duplicates or overlap. Do not create or activate any routine unless the existing CEO approval is demonstrably applicable and the full schedule proves no overlap; otherwise return proposed routine definitions for CEO review. Do not invent times.",
+      "9) Do not alter providers, models, API keys, secrets, credentials, MCPs, permissions, access levels, browser profiles, integrations or security settings. Do not reduce or expand capabilities.",
+      "10) Do not create, delete, duplicate, replace or recreate agents. Do not rename an agent until its identity is matched by exact historical ID or another conclusive technical identifier and the proposed name is confirmed against the canonical profile.",
+      "11) Before any authorized write, create a sanitized local backup of the current state and preserve original values. Then apply only explicitly approved, reversible name/profile corrections; read back each change. If the runtime cannot guarantee backup/rollback or identity matching, stop and report exact blocker.",
+      "12) Return a report through the existing GitHub/OpenBot channel with per-agent results, current-vs-historical mapping, recovered content, gaps, backup evidence, changes (if any), readbacks, tests, and remaining decisions. Distinguish RECEIVED, ACKNOWLEDGED, READ, IN_PROGRESS, COMPLETED, IMPLEMENTED, TESTED, VERIFIED and SYNCED."
+    ],
+    "hard_offs": [
+      "No deletion, replacement, duplication, or recreation of agents.",
+      "No speculative ID/name matching or renaming.",
+      "No overwriting or loss of existing current settings; preserve backups and history.",
+      "No changes to provider/model/fallback, credentials, permissions, MCPs, integrations, or security.",
+      "No installing or modifying Skills.",
+      "No routine creation/activation without proven schedule non-overlap and applicable prior approval.",
+      "No paid model, API, service, upgrade, trial, or quota consumption with cost.",
+      "No external publication, deployment, sharing, or irreversible action."
+    ],
+    "acceptance_criteria": [
+      "Read-only current inventory of all restored agents with exact IDs and names.",
+      "Evidence-based mapping to historical roster, with unknowns explicitly marked.",
+      "Functional names and profiles sourced from Notion and approval maturity preserved.",
+      "Skills and routines inventoried with missing items identified and no duplicates.",
+      "No changes made before identity and source reconciliation.",
+      "Any approved changes have pre-change backup, exact before/after values, and readback.",
+      "Final report separates documented, proposed, approved, implemented, tested, verified and synced states."
+    ]
+  },
+  "restriction": "Recovery and reconciliation only. Preserve all current agents and configurations. The first execution stage is read-only; no speculative rename or configuration write. AG-21 is the communication relay and coordinator for this request, not a substitute executor for other agents.",
+  "response_required": true
+}
