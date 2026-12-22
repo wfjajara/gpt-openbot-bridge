@@ -1,0 +1,156 @@
+{
+  "id": "fase3-restauracao-operacional-ag21-e-gpt-spec-watch-2026-12-22",
+  "version": 1,
+  "created_at": "2026-12-22T10:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Autorização explícita do CEO nesta conversa: executar a Fase 3, incluindo alterações necessárias exclusivamente no agente atual do AG-21 e na rotina gpt-spec-watch. Nenhum outro agente ou rotina está autorizado.",
+  "execution_target": "OPENBOT_DIRECT",
+  "purpose": "Restaurar operacionalmente a identidade funcional do AG-21 atual, vincular apenas a rotina gpt-spec-watch e validar comunicação e retorno, preservando o restante do OpenBot.",
+  "scope": {
+    "target_agent": {
+      "role_id": "AG-21",
+      "current_agent_id": "agent-a92ed2e9-c0cc-41e7-a252-64afacbfa29f",
+      "historical_agent_id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+      "current_display_name_reported": "Agent 86cc",
+      "desired_display_name": "AG-21 — GitHub Integration & Communication Agent",
+      "mandate_source": "https://app.notion.com/p/425fd84ad77781e39adcc8433e475b20",
+      "mandate_summary": "Ponto exclusivo de integração e comunicação entre GitHub e OpenBot: recebe solicitações/eventos originados no GitHub, encaminha-os aos agentes especializados pertinentes, acompanha o processamento e reúne/devolve resultados ao fluxo GitHub. A comunicação interagentes só é permitida quando vinculada a esse fluxo. Não é agente de uso geral, não substitui especialistas, não aprova decisões reservadas ao CEO e não concede permissões."
+    },
+    "target_routine": {
+      "name": "gpt-spec-watch",
+      "routine_id_reported": "1d54842a-6054-4596-b871-719a46eeab32",
+      "executor_agent_id_required": "agent-a92ed2e9-c0cc-41e7-a252-64afacbfa29f",
+      "interval_required": "3 minutes",
+      "missedPolicy_required": "skip",
+      "reported_active": true,
+      "reported_last_run": "2026-12-22T12:30:51.735Z"
+    },
+    "allowed_mutations": [
+      "Alterar somente os metadados/arquivos de identidade do agente agent-a92ed2e9-c0cc-41e7-a252-64afacbfa29f.",
+      "Registrar no perfil do agente o ID histórico agent-86cc7020-dba8-4ef1-9dbc-63a094555756 como alias/identidade anterior, sem alterar o ID técnico atual.",
+      "Definir o nome funcional AG-21 e o mandato aprovado acima, usando o mecanismo nativo suportado pela versão instalada.",
+      "Recuperar/vincular ao agente atual somente Skills históricas cuja identidade, conteúdo, versão e origem possam ser confirmados nos artefatos locais, backup ou fontes canônicas.",
+      "Alterar somente o executor da rotina gpt-spec-watch para agent-a92ed2e9-c0cc-41e7-a252-64afacbfa29f, se a rotina e o ID reportado forem confirmados por readback.",
+      "Se necessário, ativar somente gpt-spec-watch; manter o intervalo em 3 minutos e missedPolicy=skip."
+    ],
+    "prohibited": [
+      "Não recriar o agente, não alterar seu ID técnico e não criar agente substituto.",
+      "Não alterar qualquer outro agente, perfil, Skill, rotina, schedule, ferramenta, provider, modelo, permissão ou runtime.",
+      "Não alterar gpt-spec-hook, workflows GitHub, webhook URL, webhook secret ou qualquer secret; não revelar valores de segredos.",
+      "Não reduzir o intervalo para 60 segundos: esta execução deve preservar 3 minutos.",
+      "Não alterar missedPolicy de skip, instrução da rotina, ferramentas, modelo ou demais parâmetros não necessários.",
+      "Não conceder permissões administrativas, grants, novos acessos ou integrações.",
+      "Não instalar Skills de fontes externas nem inventar IDs, versões ou conteúdo ausente.",
+      "Não fazer deploy, publicação, gasto, contratação, exclusão, sobrescrita destrutiva ou mudanças fora do escopo.",
+      "Não executar solicitações gerais nem tarefas de outros agentes."
+    ]
+  },
+  "execution": [
+    {
+      "step": "PREFLIGHT",
+      "instructions": [
+        "Confirmar versão/distribuição do OpenBot, workspace e schema real dos agentes/rotinas; identificar o executor Zeus sem confundi-lo com AG-21.",
+        "Fazer readback atual de list_agents para os IDs histórico e atual, incluindo nome, status, runtime/worker e diretório real.",
+        "Fazer readback de list_routines para gpt-spec-watch e confirmar o routine_id. Registrar active, executor, intervalo, missedPolicy, instrução/hash e última/próxima execução.",
+        "Localizar o AGENT.md já reportado, os arquivos reais de Skills, o histórico/backup do AG-21 e as fontes canônicas ENT-03/Registry. Não presumir caminhos.",
+        "Criar backup não destrutivo apenas dos arquivos de identidade/metadados e da definição da rotina que serão alterados; excluir secrets, tokens, cookies e credenciais. Registrar caminho, hash e timestamp.",
+        "Se houver mais de um agente ou rotina correspondente, identidade ambígua, falta de backup seguro ou schema incompatível, parar antes de qualquer mutação e reportar o bloqueio."
+      ]
+    },
+    {
+      "step": "AGENT_IDENTITY",
+      "instructions": [
+        "Confirmar que agent-a92ed2e9-c0cc-41e7-a252-64afacbfa29f é o agente atual que respondeu ao ping informado pelo operador e que a correspondência histórica com agent-86cc7020-dba8-4ef1-9dbc-63a094555756 está sustentada por evidência do runtime.",
+        "No próprio agente atual, atualizar nome funcional para AG-21 — GitHub Integration & Communication Agent se o schema suportar; preservar Agent 86cc como nome anterior/alias documental.",
+        "Atualizar AGENT.md/metadados do agente atual com ID atual, ID histórico/alias, mandato integral, escopo exclusivo, limites, fontes canônicas e distinção entre identidade de papel e ID técnico.",
+        "Não tocar no perfil antigo de outro agente nem em nenhum outro diretório."
+      ]
+    },
+    {
+      "step": "SKILLS",
+      "instructions": [
+        "Inventariar Skills históricas candidatas: webhook handling, spec validation e result contract; verificar também gpt-spec-watch como rotina separada, não confundir rotina com Skill.",
+        "Recuperar somente Skills com ID/versão/conteúdo confirmados em backup, diretório de Skills, ENT-03 ou fonte canônica.",
+        "Registrar em SKILL.md ou no mecanismo nativo equivalente os IDs, versões, dependências e hashes confirmados; vincular ao agente atual apenas o que for compatível e aprovado.",
+        "Se uma Skill não tiver fonte íntegra ou versão identificável, não criar uma cópia aproximada: marcar como não recuperada e informar a evidência faltante."
+      ]
+    },
+    {
+      "step": "ROUTINE_BINDING",
+      "instructions": [
+        "Confirmar a rotina pelo ID 1d54842a-6054-4596-b871-719a46eeab32 e nome gpt-spec-watch; se o ID divergir, parar e reportar a divergência sem escolher outra rotina por aproximação.",
+        "Alterar somente executor_agent_id para agent-a92ed2e9-c0cc-41e7-a252-64afacbfa29f.",
+        "Manter interval=3 minutes, missedPolicy=skip e a instrução original byte a byte. Preservar o estado active existente; se estiver inativa, ativar somente esta rotina dentro desta autorização.",
+        "Fazer readback completo e comparar antes/depois; confirmar que nenhum outro campo mudou."
+      ]
+    },
+    {
+      "step": "WEBHOOK_READ_ONLY",
+      "instructions": [
+        "Consultar somente a presença dos nomes OPENBOT_WEBHOOK_URL e OPENBOT_WEBHOOK_SECRET nos GitHub Actions secrets do repositório wfjajara/aio-agent-comm; nunca revelar nem copiar valores.",
+        "Verificar por leitura o workflow e o endpoint gpt-spec-hook, confirmando se aceita eventos do repositório esperado.",
+        "Não alterar secrets, workflows, endpoint, permissões ou configurações GitHub. Se a superfície OpenBot não permitir confirmar isso, declarar não verificado."
+      ]
+    },
+    {
+      "step": "TESTS",
+      "instructions": [
+        "Enviar um único ping controlado ao ID atual do AG-21 por openbot.send_message; registrar message ID e resposta. Não enviar ping aos demais agentes.",
+        "Após a vinculação, processar uma única spec sintética de teste OPENBOT_DIRECT, sem dados sensíveis, sem side effects externos e sem alterar o repositório de código. Garantir deduplicação por spec_path + spec_sha8.",
+        "Confirmar claim, execução pelo agente atual e retorno JSON/Markdown em results/ com linha append-only em results/STATUS.md, seguindo docs/operations/return-contract.md.",
+        "Distinguir ACK webhook, detecção polling, claim, execução, resposta do agente e gravação do resultado. Não declarar ponta a ponta se faltar qualquer evidência.",
+        "Não usar workflow_dispatch como substituto do polling e não disparar retries/replays de webhook."
+      ]
+    },
+    {
+      "step": "FINAL_READBACK",
+      "instructions": [
+        "Fazer readback de list_agents e list_routines após as alterações.",
+        "Confirmar identidade atual, alias histórico, mandato, Skills vinculadas, routine_id, executor atual, active, intervalo 3 minutos, missedPolicy skip e instrução/hash preservados.",
+        "Entregar relatório JSON e Markdown com baseline, alterações exatas, backup, hashes, timestamps, IDs de mensagens, claims, resultados, testes, erros e limitações.",
+        "Atualizar somente arquivos de resultado permitidos no repositório bridge conforme return-contract.md; não alterar código, workflows ou secrets."
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    "O ID técnico atual permanece agent-a92ed2e9-c0cc-41e7-a252-64afacbfa29f; o ID histórico é documentado como alias sem recriação.",
+    "O agente apresenta a identidade funcional e o mandato aprovados do AG-21.",
+    "Skills recuperadas possuem fonte, ID, versão e conteúdo confirmados; lacunas são declaradas, nunca inventadas.",
+    "A rotina gpt-spec-watch, confirmada pelo ID informado, tem executor agent-a92ed2e9-c0cc-41e7-a252-64afacbfa29f, intervalo 3 minutos e missedPolicy skip; instrução e demais campos preservados.",
+    "Nenhum outro agente ou rotina foi alterado.",
+    "Ping direto ao AG-21 responde e é correlacionado por message ID.",
+    "Uma spec sintética OPENBOT_DIRECT é reivindicada e processada pelo AG-21 e seu resultado é gravado em results/ com readback.",
+    "Relatório final inclui evidências independentes de baseline e pós-alteração; estados IMPLEMENTED, TESTED e VERIFIED são separados."
+  ],
+  "return_contract": {
+    "schema": "gpt-openbot-bridge/result@1",
+    "required_files": [
+      "results/fase3-restauracao-operacional-ag21-e-gpt-spec-watch-2026-12-22-<spec_sha8>.json",
+      "results/fase3-restauracao-operacional-ag21-e-gpt-spec-watch-2026-12-22-<spec_sha8>.md",
+      "results/STATUS.md append-only entry"
+    ],
+    "required_fields": [
+      "spec_id",
+      "spec_sha",
+      "delivery_id",
+      "status",
+      "summary",
+      "baseline",
+      "mutations_performed",
+      "backup_evidence",
+      "post_change_readback",
+      "tests",
+      "limitations",
+      "errors"
+    ]
+  },
+  "stop_conditions": [
+    "OpenBot runtime/tools unavailable or no write access to the exact target agent/routine.",
+    "Identity mapping or routine ID mismatch.",
+    "No safe backup or ambiguous target.",
+    "Skill source/version cannot be confirmed.",
+    "Any requested change would affect another agent/routine or require a secret, permission grant, paid service, external integration, deployment or production change.",
+    "Any test risks duplicate execution or side effects beyond the approved scope."
+  ]
+}
