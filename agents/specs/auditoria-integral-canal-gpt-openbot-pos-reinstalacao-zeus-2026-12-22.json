@@ -1,0 +1,159 @@
+{
+  "id": "auditoria-integral-canal-gpt-openbot-pos-reinstalacao-zeus-2026-12-22",
+  "version": 1,
+  "created_at": "2026-12-22T09:00:00-04:00",
+  "status": "requested",
+  "approved_by_ceo": true,
+  "approval_source": "Autorização expressa do CEO nesta conversa para preparar e enviar ao Zeus uma solicitação de inventário, auditoria e revisão completa da comunicação GPT ↔ OpenBot. A autorização cobre o envio e a inspeção somente leitura, não mudanças técnicas.",
+  "execution_target": "OPENBOT_DIRECT",
+  "purpose": "Auditar com evidências o estado atual do canal GPT ↔ OpenBot após a reinstalação, identificar o estado real do AG-21, perfis, runtime e rotinas, e entregar um plano de correção sem aplicar alterações.",
+  "request": {
+    "title": "Auditoria integral da comunicação GPT ↔ OpenBot e prontidão do AG-21 pós-reinstalação",
+    "recipient": {
+      "code": "ZEUS",
+      "current_name": "Zeus",
+      "former_name": "Dr. Eggbot",
+      "identity_note": "O CEO informou que Zeus é o mesmo agente anteriormente chamado Dr. Eggbot. O ID técnico atual de Zeus NÃO FOI INFORMADO e deve ser identificado por readback, sem adivinhação.",
+      "role_in_this_task": "Executor da auditoria e ponto de contato atual. Não confundir Zeus com AG-21."
+    },
+    "subject_agent": {
+      "code": "AG-21",
+      "historical_id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+      "approved_role": "GitHub Integration & Communication Agent",
+      "mandate_source": "https://app.notion.com/p/425fd84ad77781e39adcc8433e475b20",
+      "mandate_summary": "Ponto de integração e comunicação entre GitHub e OpenBot; recebe eventos/solicitações vinculados ao fluxo, encaminha, acompanha e devolve resultados. Não é agente de uso geral."
+    },
+    "context": [
+      "Após reinstalação do OpenBot, os agentes reapareceram na lista, mas alguns ou todos aparecem com nomes genéricos. O usuário informa que os agentes já estão presentes; não presumir que estejam ausentes apenas porque perfis/nomes funcionais não aparecem.",
+      "O usuário relata que Zeus executou uma revisão e informou como OK a estrutura GitHub, webhook URL, webhook secret existente, configuração AIO Agent e canal GPT ↔ OpenBot por spec GitHub + webhook HMAC, com rotina gpt-spec-watch associada ao AG-21. Tratar isso como resultado informado por Zeus, ainda não como verificação independente.",
+      "O usuário informa como pendências: perfil funcional do AG-21 ausente na pasta/runtime; Skills do AG-21 a recuperar; rotina gpt-spec-watch não configurada no runtime OpenBot; aparentemente apenas Zeus possui runtime; há uma tarefa Oracle pendente há cerca de 30 minutos; e existem registros de falhas/pendências no bridge, incluindo referência a create webhook e fase 2B de Skills/AG-21. A expressão '11 file led par' foi transcrita de forma incerta: não interpretar como 11 falhas sem conferir o registro original.",
+      "Uma spec de recuperação anterior foi criada/corrigida para OPENBOT_DIRECT, mas a tentativa anterior de webhook teve HTTP 503. O validador passou após correção, mas isso não comprova recebimento/ACK ou execução pelo AG-21.",
+      "O histórico do results/STATUS.md consultado anteriormente não continha confirmação da execução da spec de recuperação de 22/12. Conferir estado atual e não presumir que permaneça igual.",
+      "A rotina histórica gpt-spec-watch foi reportada anteriormente como ativa em 14–17/12, com polling periódico; isso não comprova que exista no runtime reinstalado atual."
+    ],
+    "sources": [
+      {
+        "name": "Agent Operating Guide v0.0.6",
+        "url": "https://app.notion.com/p/410fd84ad7778106974bcde88ff124f5"
+      },
+      {
+        "name": "AIO-GITHUB-OPENBOT-SK-001 — GitHub ↔ OpenBot Integration Setup & Recovery v1.0",
+        "url": "https://app.notion.com/p/429fd84ad7778125a421e00aa89823f3"
+      },
+      {
+        "name": "ENT-05 — OpenBot Configuration, Transport & Validation Matrix",
+        "url": "https://app.notion.com/p/425fd84ad77781c0843ecf9b26144bbc"
+      },
+      {
+        "name": "AG-21 — GitHub Integration & Communication Agent; mandate update 2026-11-30",
+        "url": "https://app.notion.com/p/425fd84ad77781e39adcc8433e475b20"
+      },
+      {
+        "name": "Auditoria anterior GitHub ↔ OpenBot — 2026-11-30",
+        "url": "https://github.com/wfjajara/gpt-openbot-bridge/blob/main/agents/specs/auditoria-integral-integracao-github-openbot-ag21-2026-11-30.json"
+      },
+      {
+        "name": "Spec de recuperação pós-reinstalação de agentes — 2026-12-22",
+        "url": "https://github.com/wfjajara/gpt-openbot-bridge/blob/main/agents/specs/openbot-recovery-restore-agent-identities-2026-12-22.json"
+      },
+      {
+        "name": "Índice de resultados do bridge",
+        "url": "https://github.com/wfjajara/gpt-openbot-bridge/blob/main/results/STATUS.md"
+      }
+    ],
+    "task": [
+      "A. ACK e identidade: confirmar recebimento desta solicitação com request/correlation ID, timestamp, nome e ID técnico real do executor. Confirmar por readback se o executor é o Zeus (antigo Dr. Eggbot). Não confundir o ACK do transporte com execução da auditoria.",
+      "B. Identificação do OpenBot: identificar produto/distribuição, publisher/origem, versão/build, sistema/ambiente e workspace/runtime em uso. Distinguir o que a aplicação suporta do que está efetivamente instalado/habilitado. Não inferir produto pela palavra OpenBot.",
+      "C. GitHub read-only: conferir repositório wfjajara/gpt-openbot-bridge, branch/commit atual, paths relevantes, workflows e triggers, validação de specs, entrega webhook, filtros, retries, HMAC (somente algoritmo/header/configuração não secreta), nomes de secrets sem valores, permissões, arquivos de retorno e protocolo de STATUS. Confirmar ou refutar item por item a declaração de Zeus de que a estrutura está OK. Não alterar GitHub.",
+      "D. Separar os canais: mapear independentemente GitHub MCP/API, GitHub Actions, webhook HTTP/HMAC, OpenBot receiver, polling gpt-spec-watch, runtime/worker e retorno results/ para GitHub. Descrever produtor, receptor, autenticação, ACK, persistência, roteamento, execução, retorno e readback em cada caminho. Não chamar tudo simplesmente de 'canal ativo'.",
+      "E. HTTP 503 e tentativas anteriores: localizar evidências atuais e históricas de HTTP 503, run IDs, job IDs, delivery IDs, horários, status/respostas sanitizadas e logs disponíveis do produtor e receptor. Classificar a causa somente se houver evidência; caso contrário, UNKNOWN/BLOCKED com a evidência que falta.",
+      "F. Inventário OpenBot: listar todos os agentes atuais por ID técnico exato, nome de exibição, status, runtime/worker associado, presença de perfil/instruções, Skills atribuídas, ferramentas, permissões e rotinas/schedules. Não assumir que um agente não existe porque seu perfil funcional está ausente. Mapear separadamente ID, nome exibido e perfil funcional.",
+      "G. Reconciliação AG-21: comparar o inventário atual com o ID histórico agent-86cc7020-dba8-4ef1-9dbc-63a094555756. Determinar se o agente existe, se seu nome está genérico, se o perfil está ausente, se há runtime próprio, se está habilitado e se consegue receber tarefas. Não renomear nem recriar. Se o ID não corresponder, listar evidências e correspondências alternativas sem adivinhar.",
+      "H. Perfil e Skills do AG-21: consultar as fontes canônicas indicadas; inventariar arquivos/pastas realmente existentes no runtime e Skills disponíveis. Mapear perfil/Skills esperados versus presentes, versão, dependências, compatibilidade e status de aprovação do conteúdo. Distinguir documento DRAFT de conteúdo aprovado. Não instalar, editar, remover ou habilitar Skills.",
+      "I. Rotina gpt-spec-watch: verificar nome exato, localização, definição, executor configurado, runtime, enabled/status, intervalo, última execução, próxima execução, logs, cursor/último SHA, deduplicação, política de erro/missedPolicy e vínculo real com AG-21. Confirmar se está ausente, configurada mas sem runtime, desativada, falhando ou funcionando. Não criar nem ativar.",
+      "J. Runtime Zeus versus AG-21: identificar quais agentes realmente possuem runtime/worker ativo e se Zeus é o único. Determinar se Zeus tem capacidade de executar a auditoria e se existe mecanismo real de dispatch/turno para AG-21. Não presumir que um agente com perfil visível tenha runtime, nem que Zeus possa substituir o mandato do AG-21.",
+      "K. Pendência Oracle: localizar a tarefa referida pelo usuário como pendente há aproximadamente 30 minutos; informar ID, sistema/origem, owner, status observado, idade com timestamp, dependência e se está bloqueando o runtime/bridge. Não cancelar, reiniciar, duplicar, assumir ou concluir a tarefa.",
+      "L. Registros de falha do bridge: examinar os registros mencionados pelo usuário (incluindo referência a '11 file led par', create webhook e fase 2B de Skills/AG-21). Recuperar a grafia/identificador exato do artefato, classificar cada registro como falha, pendência, arquivo ou estado diferente, e relacionar ao run/result/commit correto. Não inferir que sejam 11 falhas.",
+      "M. Teste funcional controlado: somente se houver caminho existente, seguro e sem alteração de configuração, enviar um ping único e não destrutivo ao AG-21, correlacionado por ID exclusivo. Exigir resposta do próprio AG-21 identificando seu ID/mandato e retorno pelo canal existente. Se não for possível provar identidade ou se o teste exigir mudança, credencial, ativação ou custo, não executar; registrar BLOCKED e a dependência precisa. Não envolver outros agentes.",
+      "N. Conclusão: produzir matriz CONFIGURADO / PRESENTE / AUSENTE / TESTADO / VERIFICADO / BLOQUEADO / NÃO VERIFICADO por componente, com fonte, timestamp, evidência e confiança. Separar fatos observados, relato do usuário/Zeus e hipóteses."
+    ],
+    "hard_offs": [
+      "Escopo exclusivamente de inventário, auditoria, revisão e testes read-only/não destrutivos.",
+      "Não alterar GitHub, workflows, código, specs existentes, secrets, tokens, HMAC, webhook, URL, permissões, provider/model/fallback, MCP, rede, firewall ou configuração local.",
+      "Não criar, excluir, duplicar, renomear, recriar, ativar ou desativar agentes.",
+      "Não criar, alterar, habilitar, desabilitar ou agendar rotinas; não alterar gpt-spec-watch.",
+      "Não instalar, editar, remover ou habilitar Skills.",
+      "Não cancelar, reiniciar, duplicar ou concluir a tarefa Oracle.",
+      "Não executar tarefas em outros agentes; foco apenas em Zeus como executor da auditoria e AG-21 como agente-alvo da comunicação.",
+      "Não revelar valores de secrets, tokens, chaves HMAC, credenciais ou dados sensíveis em logs, relatório ou retorno.",
+      "Não realizar gastos, upgrades, trials, chamadas pagas, deploy, publicação ou integração externa.",
+      "Não considerar HTTP 2xx, webhook configurado, spec validada, evento queued ou ACK de transporte como prova de execução e resposta comportamental do AG-21.",
+      "Se qualquer passo exigir mudança ou autorização adicional, parar e reportar a alteração exata necessária, o motivo, o risco e o critério de aceite."
+    ],
+    "deliverables": [
+      "Relatório executivo em português brasileiro com resumo do estado real e conclusão objetiva: canal configurado? entrega comprovada? AG-21 presente? AG-21 com runtime? gpt-spec-watch configurada e operacional? Zeus é o único runtime? Oracle pendente? Resposta comportamental recebida?",
+      "Diagrama textual do fluxo observado, incluindo caminhos de ida e volta e pontos sem evidência.",
+      "Inventário do GitHub e matriz dos canais separados.",
+      "Inventário atual dos agentes, com ID técnico, nome visível, perfil, Skills, runtime, rotinas, ferramentas e permissões (sem segredos).",
+      "Matriz de reconciliação AG-21: identidade histórica versus item atual, perfil e Skills ausentes/presentes, runtime e rotina.",
+      "Diagnóstico do HTTP 503, registros create webhook/fase 2B e tarefa Oracle, cada um com evidência e estado.",
+      "Resultado do ping comportamental AG-21: PASS/FAIL/BLOCKED, request ID, resposta literal sanitizada, ID do respondente, timestamp e caminho de retorno. Não simular resposta.",
+      "Plano priorizado de correção com ações propostas, dependências, risco, rollback, responsável e critérios objetivos; nenhuma correção deve ser aplicada nesta execução.",
+      "Relatório JSON e Markdown em results/, com readback do conteúdo gravado e referência de commit/run. Se a escrita do resultado não estiver autorizada ou não for possível, devolver no canal sem alegar persistência."
+    ],
+    "acceptance_criteria": [
+      "Zeus confirma recebimento com identidade técnica e correlation ID.",
+      "A estrutura GitHub e cada camada de transporte são avaliadas separadamente por evidência observável.",
+      "O inventário de agentes identifica todos os agentes atuais sem confundir presença de agente com presença de perfil ou runtime.",
+      "A identidade do AG-21 é confirmada por ID exato ou permanece explicitamente NÃO VERIFICADA.",
+      "O estado da rotina gpt-spec-watch é confirmado no runtime atual, sem depender somente de histórico antigo.",
+      "A pendência Oracle é identificada sem alteração.",
+      "Os registros mencionados como '11 file led par', create webhook e fase 2B são decodificados e vinculados aos artefatos reais.",
+      "O ping ao AG-21 é comprovado ponta a ponta ou bloqueado com causa concreta; nenhuma resposta é inventada.",
+      "Nenhuma alteração de configuração foi feita.",
+      "Relatório final contém evidências, timestamps, fontes, limitações e plano de correção priorizado."
+    ],
+    "reporting": {
+      "required_fields": [
+        "id",
+        "version",
+        "status",
+        "started_at",
+        "completed_at",
+        "executor_name",
+        "executor_id",
+        "request_ack",
+        "summary",
+        "environment_identity",
+        "github_inventory",
+        "channel_matrix",
+        "openbot_agent_inventory",
+        "ag21_reconciliation",
+        "ag21_profile_skills",
+        "gpt_spec_watch_runtime",
+        "zeus_runtime",
+        "oracle_pending_task",
+        "bridge_failure_records",
+        "behavioral_test",
+        "evidence",
+        "findings",
+        "risks",
+        "dependencies",
+        "recommended_remediation_plan",
+        "changes_made",
+        "limitations"
+      ],
+      "status_values": [
+        "COMPLETED",
+        "PARTIAL",
+        "BLOCKED"
+      ],
+      "timestamp_format": "ISO 8601 with timezone; UTC also supplied for correlation",
+      "evidence_rule": "Cada afirmação operacional deve conter referência verificável, horário, ID e origem; sem evidência usar NÃO VERIFICADO/UNKNOWN.",
+      "secrets_policy": "Nunca registrar valores de secrets, tokens, chaves HMAC, credenciais ou dados sensíveis."
+    }
+  },
+  "restriction": "Auditoria e inventário somente leitura. Envio desta solicitação autorizado pelo CEO. Nenhuma correção técnica, escrita em runtime, alteração de configuração ou ativação está autorizada nesta tarefa. Zeus é o executor informado; AG-21 é o objeto de reconciliação e teste, não deve ser substituído por Zeus.",
+  "response_required": true,
+  "transport_note": "Destinatário funcional desta solicitação: Zeus (antigo Dr. Eggbot). Destino técnico: OPENBOT_DIRECT. O ID técnico de Zeus deve ser identificado por readback; não inventar."
+}
