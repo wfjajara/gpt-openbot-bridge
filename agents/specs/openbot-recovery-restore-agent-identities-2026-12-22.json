@@ -1,11 +1,11 @@
 {
   "id": "openbot-recovery-restore-agent-identities-2026-12-22",
-  "version": 1,
+  "version": 2,
   "created_at": "2026-12-22T09:30:00-04:00",
   "status": "requested",
   "approved_by_ceo": true,
   "approval_source": "Solicitação expressa do CEO nesta conversa: recuperar a configuração documental dos agentes após reinstalação do OpenBot e encaminhar a recuperação ao AG-21 pelo canal GitHub ↔ OpenBot.",
-  "execution_target": "OPENBOT_AG21",
+  "execution_target": "OPENBOT_DIRECT",
   "purpose": "Recuperar e reconciliar nomes funcionais, IDs, perfis, responsabilidades, limites, Skills e rotinas dos agentes existentes no OpenBot reinstalado, usando fontes canônicas existentes sem criar agentes duplicados nem sobrescrever configurações indiscriminadamente.",
   "request": {
     "title": "OpenBot — recuperação pós-reinstalação dos agentes AIO",
@@ -168,5 +168,6 @@
     ]
   },
   "restriction": "Recovery and reconciliation only. Preserve all current agents and configurations. The first execution stage is read-only; no speculative rename or configuration write. AG-21 is the communication relay and coordinator for this request, not a substitute executor for other agents.",
-  "response_required": true
+  "response_required": true,
+  "transport_note": "Corrigido em 2026-12-22: destino técnico válido OPENBOT_DIRECT; destinatário funcional permanece AG-21. Esta alteração corrige o validador e permite ao workflow entregar ao receptor OpenBot."
 }
