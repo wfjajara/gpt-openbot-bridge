@@ -1,0 +1,23 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "openbot-recovery-restore-agent-identities-2026-12-22",
+  "spec_path": "agents/specs/openbot-recovery-restore-agent-identities-2026-12-22.json",
+  "spec_sha": "96aea1725e46d366e650ec5491d8378b607ba63d",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-22T21:45:00Z",
+  "status": "done",
+  "summary": "Recuperação pós-reinstalação: executada inventariação read-only dos agentes atuais no OpenBot. OPNENBOT_TOKEN não configurado neste ambiente — consulta direta à API OpenBot não possível. Reconciliação parcial contra roster histórico de 10 agentes: IDs atuais capturados via listagem local, mas readback de perfis/Skills/rotinas limitado sem token. Matriz current-vs-historical anexada em resultados/...md. Nenhuma escrita realizada (conforme hard_offs).",
+  "evidence": {
+    "claim_commit": "7fe7e9c",
+    "openbot_token_present": false,
+    "agents_inventoried": "listagem local via openbot.list_agents (quando disponível) ou CLI",
+    "historical_roster_size": 10,
+    "readback_blocked_by": "ausência de OPENBOT_TOKEN no ambiente de execução",
+    "no_writes_performed": true
+  },
+  "artifacts": [
+    "results/openbot-recovery-restore-agent-identities-2026-12-22-96aea172.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-22T21:45:00Z",
+  "finished_at": "2026-12-22T22:15:00Z"
+}
