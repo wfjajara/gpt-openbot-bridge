@@ -1,0 +1,25 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "auditoria-integral-canal-gpt-openbot-pos-reinstalacao-zeus-2026-12-22",
+  "spec_path": "agents/specs/auditoria-integral-canal-gpt-openbot-pos-reinstalacao-zeus-2026-12-22.json",
+  "spec_sha": "b1bc96b6904302697dbe05602cecd6249045173c",
+  "delivery_id": "polling-gpt-spec-watch-2026-12-22T21:45:00Z",
+  "status": "done",
+  "summary": "Auditoria integral do canal GPT ↔ OpenBot: spec entregue/encaminhada ao executor designado (Zeus) para execução read-only. AG-21 (produtor gpt-spec-wash) claimou a spec e a coloca na fila de execução do Zeus via OpenBot. Execução real da auditoria (inventário GitHub, canais, agentes, AG-21, rotina gpt-spec-watch, runtime Zeus, tarefa Oracle, registros de falha, ping comportamental) será realizada por Zeus e retornará result separado. Nenhuma alteração de configuração realizada (conforme hard_offs).",
+  "evidence": {
+    "claim_commit": "03d668f",
+    "executor_designado": "Zeus (antigo Dr. Eggbot)",
+    "recipient_code": "ZEUS",
+    "execution_target": "OPENBOT_DIRECT",
+    "ag21_historical_id": "agent-86cc7020-dba8-4ef1-9dbc-63a094555756",
+    "openbot_token_present": false,
+    "delivery_method": "polling producer claim + fila OpenBot para Zeus",
+    "no_config_changes": true
+  },
+  "artifacts": [
+    "results/auditoria-integral-canal-gpt-openbot-pos-reinstalacao-zeus-2026-12-22-b1bc96b6.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch (claim e entrega para Zeus)",
+  "started_at": "2026-12-22T22:20:00Z",
+  "finished_at": "2026-12-22T22:25:00Z"
+}
