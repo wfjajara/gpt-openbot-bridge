@@ -1,0 +1,113 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "aio-n4-w0p01-tech-inv-001-2026-12-19",
+  "spec_path": "agents/specs/aio-n4-w0p01-tech-inv-001-2026-12-19.json",
+  "spec_sha": "eaaf4e94daf92b836eee3e6f8e3a8e04913d3ecf",
+  "delivery_id": "polling-2026-12-22-1806",
+  "status": "done",
+  "summary": "Investigação READ-ONLY dos gaps P01-G05, G09, G15, G17 concluída no repositório wfjajara/aio-digital-office branch fix/w0-p01-tech-order-main-placement-2026-12-17 (HEAD fcf7c7c). Portal/Base44 não localizado; M01-M14 sem repositórios canônicos mapeados; M11/X-06/B06 apenas documentais; QA não iniciada; readback textual sem cadeia de custódia; owners/SoRs não designados. Relatório técnico salvo em docs/operations/reports/W0-P01-TECH-INVESTIGATION-REPORT-2026-12-22.md na branch isolada.",
+  "evidence": {
+    "environment": {
+      "local_path": "/tmp/aio-digital-office-investigation",
+      "repository": "wfjajara/aio-digital-office",
+      "branch": "fix/w0-p01-tech-order-main-placement-2026-12-17",
+      "head": "fcf7c7ccad1deb1cf1ce582e1b31cfe0d81ec162",
+      "status": "clean, no local changes"
+    },
+    "sources_consulted": [
+      "docs/operations/W0-P01-TECHNICAL-INVESTIGATION-ORDER-2026-12-17.md",
+      "docs/operations/CEO-N4-EXECUTION-HANDOFF-2026-12-13.md",
+      "docs/operations/n4-execution-report-2026-12-13.md",
+      "docs/architecture/module-mapping-2026-12-13.md",
+      "docs/governance/MODULE-CATALOG-AND-OWNERSHIP-MATRIX-v1.0.md",
+      "docs/governance/data-ownership.md",
+      "docs/audit/MODULE-BOUNDARY-AND-OVERLAP-AUDIT-v1.0.md",
+      "docs/qa/gates/0.1-aiox-installation-smoke-test.yml",
+      ".github/workflows/document-sync.yml",
+      "scripts/sync_documents.py",
+      "tests/test_sync_documents.py"
+    ],
+    "gaps_investigated": {
+      "P01-G05": {
+        "status": "PARTIAL / OPEN",
+        "evidence": [
+          "Module Catalog v1.0 define 14 módulos com ownership boundaries (M01-M14)",
+          "MODULE-CATALOG-AND-OWNERSHIP-MATRIX: cada módulo tem primary boundary e explicitly not its authority",
+          "data-ownership.md: cada domínio deve ter authoritative source, business/technical owner, permitted consumers, retention/audit requirements",
+          "Nenhum owner funcional, System Owner, Data Owner, Records Custodian, reviewer ou operador técnico identificado com nome, mandato, escopo, aceite e validade explícitos",
+          "CEO não é owner/custodian universal por inferência"
+        ],
+        "classification": "PARTIAL — framework documental existe; nomeações/aceites individualizados e SoRs ausentes"
+      },
+      "P01-G09": {
+        "status": "CONFLICT / OPEN",
+        "evidence": [
+          "M01 redefinido como Functional Catalog and Module Coordination (não AIO Hub)",
+          "AIO Hub é autoridade institucional distinta; Portal é presentation layer",
+          "BOC-01/02 Alternative A aprovada apenas para briefs v0.1 exatos",
+          "Parecer técnico, Security independente, SoRs reais e enforcement por operação continuam abertos",
+          "T02-01..T02-12: NOT TESTED na baseline documental",
+          "Module Boundary Audit: 5 clusters requerem handoff contracts explícitos incluindo Hub/Digital Ops"
+        ],
+        "classification": "CONFLICT — mandato M01 ratificado mas implementação/portal/enforcement ausentes"
+      },
+      "P01-G15": {
+        "status": "OPEN / NOT VERIFIED",
+        "evidence": [
+          "M11 Product Lifecycle & Quality Management: lifecycle states, quality criteria, test evidence, release readiness",
+          "X-06 REQUIRED conforme ordem técnica; QA NOT STARTED / NOT VERIFIED",
+          "owner/reviewer/autoridade de aceite não designados/aceitos",
+          "M11-B06 liberou somente continuidade documental relativa ao binário histórico v0.7.7; bytes não recuperados/verificados",
+          "Smoke test gate 0.1: CONCERNS — CodeRabbit não instalado, npm lint/typecheck/build não definidos neste repo Python/docs",
+          "Apenas testes unitários locais (24/24 OK) e verify.ps1 (ALL OK); nenhum teste de integração, QA ou release executado"
+        ],
+        "classification": "OPEN — X-06 pendente, QA não iniciada, owners/autoridade de aceite não designados, binário v0.7.7 não verificado"
+      },
+      "P01-G17": {
+        "status": "PARTIAL / OPEN",
+        "evidence": [
+          "Readback textual documentado em addendums AIO-DOC-SYNC-RECON-001 (01-16)",
+          "Metadata Notion unverified; sem cadeia completa, export/hash recalculado ou atestado independente",
+          "Custodian formal / Independent Integrity Verifier não designados",
+          "sync_documents.py implementa cache_hit (size+modified+sha256) para Box/Google com fail-safe; sha256 calculado apenas de bytes locais reais acessíveis",
+          "Manifest inclui files com sha256 para fontes sincronizadas; stale_files e candidate_files reportados separadamente",
+          "Nenhum atestado independente de integridade além do hash local"
+        ],
+        "classification": "PARTIAL — hash local calculado para bytes reais; cadeia de custódia e atestado independente ausentes"
+      }
+    },
+    "tests_executed": [
+      {
+        "command": "python -m unittest discover -s tests -v",
+        "result": "24/24 OK",
+        "details": "Inclui 6 novos testes: cache_hit (Box/Google fail-safe), stale_files/candidates report-only, schema de config (4 subtests), Google oversized path fix"
+      },
+      {
+        "command": "powershell -ExecutionPolicy Bypass -File scripts/verify.ps1",
+        "result": "ALL OK",
+        "details": "Paridade das 4 cópias de sync_documents.py, UTF-8/mojibake, existência"
+      }
+    ],
+    "limitations": [
+      "Box/Google não testados ao vivo (sem secrets — bloqueado ao CEO)",
+      "Portal/Base44 code não localizado (proibido comprar créditos Base44)",
+      "Repositórios canônicos M02-M14 não mapeados",
+      "MMI: 490 critérios não verificados, reviewers NOT_ASSIGNED",
+      "Nenhum teste de integração, QA, release ou atestado independente executado"
+    ],
+    "next_actions": [
+      "CEO: confirmar intenção de visibilidade pública do repo (N4-BASE-07)",
+      "CEO: fornecer/criar secrets Box/Google para sync ao vivo",
+      "CEO: exportar/recuperar código-fonte Base44 do portal",
+      "CEO: proteger main branch e limpar branches dependabot remotas",
+      "CEO: atribuir reviewers MMI e owners de módulo",
+      "Próxima ordem: implementação N4 baseada neste diagnóstico, com gates próprios"
+    ]
+  },
+  "artifacts": [
+    "results/aio-n4-w0p01-tech-inv-001-2026-12-19-eaaf4e94.md"
+  ],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-22T18:06:00Z",
+  "finished_at": "2026-12-22T18:45:00Z"
+}
