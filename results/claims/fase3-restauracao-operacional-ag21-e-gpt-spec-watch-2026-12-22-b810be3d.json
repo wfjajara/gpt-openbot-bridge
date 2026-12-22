@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/fase3-restauracao-operacional-ag21-e-gpt-spec-watch-2026-12-22.json",
+  "spec_sha": "b810be3dc915f84d17bbd2fa9d15f3a8eaa08e2e",
+  "spec_sha8": "b810be3d",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-22T22:30:00Z",
+  "updated_at": "2026-12-22T22:30:00Z"
+}
