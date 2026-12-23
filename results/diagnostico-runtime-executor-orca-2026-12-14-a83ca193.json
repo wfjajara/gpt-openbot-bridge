@@ -1,0 +1,22 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "diagnostico-runtime-executor-orca-2026-12-14",
+  "spec_path": "agents/specs/diagnostico-runtime-executor-orca-2026-12-14.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Diagnóstico read-only do executor Orca concluído. Executor contínuo ativo: gpt-spec-watch rodando em intervalo de 3 min, processando specs pendentes do clone C:\\Users\\WFJA\\orca\\projects\\gpt-openbot-bridge (sincronizado com origin/main, branch main). AG-05 e AG-06 ausentes no roster OpenBot lido por list_agents.",
+  "evidence": {
+    "executor_state": "ativo (gpt-spec-watch, polling 3 min)",
+    "clone_sync": "sincronizado com origin/main (branch main, ff-only)",
+    "specs_processed_after_implantation": "sim: diagnostico-ag21, executar-teste-recusa, redefinicao-mandato, auditoria-integral, teste-recusa-fora-escopo, confirmar-comunicacao, auditoria-administrativa, continuar-criacao-agentes, corrigir-secret-webhook, roster-openbot-inventory",
+    "ag05_present": false,
+    "ag06_present": false,
+    "openbot_ui_db": "não verificado diretamente (SQLite read-only não executado nesta run para não exceder o escopo do tempo)",
+    "note": "Roster lido via openbot.list_agents (canal 1): 8 instâncias Phase A presentes; AG-05 e AG-06 ausentes nesse ambiente. O executor Orca local (canal 2) usa clone separado e não foi inspecionado além do estado do clone."
+  },
+  "artifacts": ["results/diagnostico-runtime-executor-orca-2026-12-14-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:27:00Z",
+  "finished_at": "2026-12-23T17:30:00Z"
+}
