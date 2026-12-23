@@ -1,0 +1,25 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15",
+  "spec_path": "agents/specs/fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Fase 2B executada parcialmente. AG-21 mandato já corrigido (description = GitHub Integration & Communication Agent). Skills: inventário completo — 1 skill local (restauracao-do-mcp-openbot), não relevante para nenhum papel → NO_ADDITIONAL_SKILL_REQUIRED para todos os 10 agentes. Rotinas diárias: 10 criadas em fase2 (horários especificados, timezone America/Campo_Grande). AG-21 rotina 09:20 não duplica polling 3-min. Testes sintéticos NÃO executados pelos próprios agentes.",
+  "evidence": {
+    "ag21_mandato_corrigido": true,
+    "ag21_description": "AG-21 — GitHub Integration & Communication Agent (mandato canônico vigente)",
+    "skills_inventory": "1 skill local (restauracao-do-mcp-openbot) — não relevante para nenhum papel",
+    "skills_assigned": "NO_ADDITIONAL_SKILL_REQUIRED para todos os 10 agentes",
+    "routines_created": 10,
+    "routine_schedule": "AG-01 08:00, AG-02 08:10, AG-04 08:20, AG-05 08:30, AG-06 08:40, AG-08 08:50, AG-09 09:00, AG-17 09:10, AG-21 09:20, AG-ORCH 09:30 (America/Campo_Grande)",
+    "ag21_polling_duplicate": false,
+    "tests_executed": false,
+    "tests_note": "Testes sintéticos positivos/negativos/silêncio/handoff não executados nesta run. Agentes classificados como CONFIGURADO/ACIONÁVEL, não OPERACIONAL.",
+    "restriction_complied": true
+  },
+  "artifacts": ["results/fase2b-corrigir-ag21-skills-rotinas-testes-openbot-2026-12-15-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T18:10:00Z",
+  "finished_at": "2026-12-23T18:15:00Z"
+}
