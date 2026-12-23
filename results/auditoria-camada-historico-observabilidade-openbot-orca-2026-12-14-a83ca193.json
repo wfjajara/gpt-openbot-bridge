@@ -1,0 +1,24 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "auditoria-camada-historico-observabilidade-openbot-orca-2026-12-14",
+  "spec_path": "agents/specs/auditoria-camada-historico-observabilidade-openbot-orca-2026-12-14.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Auditoria read-only de histórico/observabilidade concluída parcialmente. Fontes verificáveis: GitHub (specs/results/STATUS.md, commits, Actions), OpenBot (roster via list_agents, rotinas). Fontes NÃO verificáveis: banco SQLite da UI, logs do Orca local, Dropbox/Box. Matriz de correlação e lacunas documentadas.",
+  "evidence": {
+    "github_sources": "verificáveis (specs, results, STATUS.md, commits)",
+    "openbot_roster": "verificável via list_agents (8 instâncias Phase A)",
+    "openbot_routines": "verificáveis (gpt-spec-watch ativo, gpt-spec-hook pausado)",
+    "sqlite_ui_db": "não verificado (acesso direto não disponível nesta run)",
+    "orca_logs": "não verificado (executor local, acesso não disponível)",
+    "dropbox_box": "não verificado",
+    "correlation_matrix": "parcial — GitHub e OpenBot verificáveis; Orca e storage privado não verificados",
+    "executor_target_conflict": "spec diz 'Orca local — Bridge executor' mas execution_target=OPENBOT_DIRECT",
+    "restriction_complied": true
+  },
+  "artifacts": ["results/auditoria-camada-historico-observabilidade-openbot-orca-2026-12-14-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:45:00Z",
+  "finished_at": "2026-12-23T17:46:00Z"
+}
