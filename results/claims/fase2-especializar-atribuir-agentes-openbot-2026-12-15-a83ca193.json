@@ -1,0 +1,10 @@
+{
+  "schema": "gpt-openbot-bridge/claim@1",
+  "spec_path": "agents/specs/fase2-especializar-atribuir-agentes-openbot-2026-12-15.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "spec_sha8": "a83ca193",
+  "producer": "gpt-spec-watch",
+  "status": "claimed",
+  "claimed_at": "2026-12-23T18:01:59.046Z",
+  "updated_at": "2026-12-23T18:01:59.046Z"
+}
