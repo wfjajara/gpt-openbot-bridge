@@ -1,0 +1,27 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "criar-ag06-integration-interoperability-architect-2026-12-14",
+  "spec_path": "agents/specs/criar-ag06-integration-interoperability-architect-2026-12-14.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "AG-06 criado com sucesso. ID: agent-e243a344-9b6c-4ba6-8443-b9cb1815d8bf. Nome: AG-06 — Integration & Interoperability Architect. Access=full, Computer Use ativo. Mandato canônico aplicado. Readback confirmado. AG-05 confirmado presente (agent-803e65d0).",
+  "evidence": {
+    "agent_created": true,
+    "agent_id": "agent-e243a344-9b6c-4ba6-8443-b9cb1815d8bf",
+    "agent_name": "AG-06 — Integration & Interoperability Architect",
+    "agent_title": "Integration & Interoperability Architect",
+    "access": "full",
+    "computer_use": true,
+    "provider": "opencode",
+    "model": "kilo/kilo-auto/free",
+    "notifications": true,
+    "readback_confirmed": true,
+    "ag05_verified_present": true,
+    "restriction_complied": true
+  },
+  "artifacts": ["results/criar-ag06-integration-interoperability-architect-2026-12-14-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:54:00Z",
+  "finished_at": "2026-12-23T17:55:00Z"
+}
