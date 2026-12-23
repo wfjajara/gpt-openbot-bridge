@@ -1,0 +1,19 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "analise-individual-alertas-dependabot-aio-digital-office-2026-12-14",
+  "spec_path": "agents/specs/analise-individual-alertas-dependabot-aio-digital-office-2026-12-14.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "failed",
+  "summary": "Bloqueado: o repositório wfjajara/aio-digital-office não está clonado localmente e os endpoints da API GitHub (Dependabot Alerts) não puderam ser consultados. A análise individual dos 30 alertas Dependabot não foi possível.",
+  "evidence": {
+    "repo_accessible": false,
+    "blocking_reason": "Repositório aio-digital-office não clonado localmente. Acesso à API GitHub (Dependabot Alerts) não disponível via ferramentas locais. A análise read-only de 30 alertas (22 high, 8 medium) não pôde ser executada.",
+    "restriction_complied": true,
+    "alternative": "Clonar o repositório aio-digital-office e usar gh api para consultar Dependabot Alerts, ou executar via GitHub MCP (se disponível)"
+  },
+  "artifacts": ["results/analise-individual-alertas-dependabot-aio-digital-office-2026-12-14-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:44:00Z",
+  "finished_at": "2026-12-23T17:45:00Z"
+}
