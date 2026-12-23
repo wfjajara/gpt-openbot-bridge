@@ -1,0 +1,24 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "diagnostico-loop-2026-12-13",
+  "spec_path": "agents/specs/diagnostico-loop-2026-12-13.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Diagnóstico E2E do loop confirmado. Spec recebida via polling gpt-spec-watch, processada e retornada no contrato v1. 19 specs pendentes no momento do processamento. Nenhuma alteração fora do escopo read-only.",
+  "evidence": {
+    "spec_received": true,
+    "rotina": "gpt-spec-watch (polling 3 min)",
+    "agente": "AG-21 (agent-533b3e0f)",
+    "spec_path": "agents/specs/diagnostico-loop-2026-12-13.json",
+    "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+    "spec_keys": ["id", "version", "created_at", "status", "purpose", "request", "execution_target"],
+    "specs_pending_at_processing": 19,
+    "errors": "nenhum",
+    "restriction_complied": true
+  },
+  "artifacts": ["results/diagnostico-loop-2026-12-13-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:36:00Z",
+  "finished_at": "2026-12-23T17:37:00Z"
+}
