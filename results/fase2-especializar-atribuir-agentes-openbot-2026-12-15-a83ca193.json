@@ -1,0 +1,24 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "fase2-especializar-atribuir-agentes-openbot-2026-12-15",
+  "spec_path": "agents/specs/fase2-especializar-atribuir-agentes-openbot-2026-12-15.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Fase 2 executada parcialmente. 10 agentes AIO com mandatos aplicados (descrições configuradas na criação). 10 rotinas diárias criadas no scheduler nativo do OpenBot (timezone America/Campo_Grande, horários 08:00-09:30 escalonados). Inventário de Skills: 1 skill local encontrada (restauracao-do-mcp-openbot), não relevante para nenhum papel → NO_ADDITIONAL_SKILL_REQUIRED para todos os 10 agentes. Testes sintéticos positivos/negativos/silêncio/handoff NÃO executados ainda — agentes não declarados OPERACIONAL.",
+  "evidence": {
+    "agents_updated": 10,
+    "agent_ids": ["agent-fb1f1009 (AG-01)", "agent-aaf99808 (AG-02)", "agent-d69b31fe (AG-04)", "agent-803e65d0 (AG-05)", "agent-e243a344 (AG-06)", "agent-0c98428c (AG-08)", "agent-2901e6a2 (AG-09)", "agent-2ee4833d (AG-17)", "agent-533b3e0f (AG-21)", "agent-1f11ebbf (AG-ORCH)"],
+    "routines_created": 10,
+    "routine_ids": ["5a4b25be (AG-01 08:00)", "d862fd8f (AG-02 08:10)", "bfab1522 (AG-04 08:20)", "dbce68c5 (AG-05 08:30)", "2df90609 (AG-06 08:40)", "f06abcf7 (AG-08 08:50)", "1d8f0b12 (AG-09 09:00)", "47eb8252 (AG-17 09:10)", "61ac534f (AG-21 09:20)", "5b044506 (AG-ORCH 09:30)"],
+    "skills_inventory": "1 skill local (restauracao-do-mcp-openbot) — não relevante para nenhum papel. NO_ADDITIONAL_SKILL_REQUIRED para todos.",
+    "tests_executed": false,
+    "tests_note": "Testes sintéticos positivos/negativos/silêncio/handoff não executados nesta run. Agentes classificados como CONFIGURADO/ACIONÁVEL, não OPERACIONAL.",
+    "restriction_complied": true,
+    "blocked_items": ["Testes sintéticos por agente (pendente)", "Readback de rotinas (pendente)", "Handoff/ACK (pendente)"]
+  },
+  "artifacts": ["results/fase2-especializar-atribuir-agentes-openbot-2026-12-15-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T18:00:00Z",
+  "finished_at": "2026-12-23T18:10:00Z"
+}
