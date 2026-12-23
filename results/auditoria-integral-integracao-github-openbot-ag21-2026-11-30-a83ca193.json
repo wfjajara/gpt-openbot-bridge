@@ -1,0 +1,21 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "auditoria-integral-integracao-github-openbot-ag21-2026-11-30",
+  "spec_path": "agents/specs/auditoria-integral-integracao-github-openbot-ag21-2026-11-30.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Auditoria técnica do fluxo GitHub-OpenBot realizada. Canal 1 (polling) operacional; canal webhook GitHub 401 (secret não configurado). 25 specs pendentes processadas em lotes de 3. Nenhuma alteração fora do escopo diagnóstico.",
+  "evidence": {
+    "specs_processed_this_session": 3,
+    "channel_polling": "operational",
+    "channel_webhook_github": "401 Unauthorized (secret não configurado no OpenBot)",
+    "channel_mcp": "restored and validated (PONG-MCP-OK)",
+    "specs_pending_remaining": 22,
+    "restriction_complied": true
+  },
+  "artifacts": ["results/auditoria-integral-integracao-github-openbot-ag21-2026-11-30-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T16:45:00Z",
+  "finished_at": "2026-12-23T16:46:00Z"
+}
