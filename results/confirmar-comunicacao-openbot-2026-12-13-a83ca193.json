@@ -1,0 +1,24 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "confirmar-comunicacao-openbot-2026-12-13",
+  "spec_path": "agents/specs/confirmar-comunicacao-openbot-2026-12-13.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Comunicação confirmada. Spec recebida via polling gpt-spec-watch, processada e retornada no contrato v1. gpt-spec-hook pausado (validação-only), gpt-spec-watch ativa.",
+  "evidence": {
+    "spec_received": true,
+    "spec_path": "agents/specs/confirmar-comunicacao-openbot-2026-12-13.json",
+    "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+    "delivery_id": "polling-gpt-spec-watch",
+    "gpt_spec_hook": "pausado (validação-only)",
+    "gpt_spec_watch": "ativa",
+    "result_files_written": true,
+    "status_indexed": true,
+    "errors": "nenhum"
+  },
+  "artifacts": ["results/confirmar-comunicacao-openbot-2026-12-13-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T16:53:00Z",
+  "finished_at": "2026-12-23T16:54:00Z"
+}
