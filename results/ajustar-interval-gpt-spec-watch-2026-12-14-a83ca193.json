@@ -1,0 +1,20 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "ajustar-interval-gpt-spec-watch-2026-12-14",
+  "spec_path": "agents/specs/ajustar-interval-gpt-spec-watch-2026-12-14.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "failed",
+  "summary": "Bloqueado: a tarefa de ajustar o intervalo da rotina gpt-spec-watch para 60s não pode ser executada porque a instrução da própria rotina proíbe 'criar, deletar ou testar rotinas, e não alterar outras rotinas' durante a execução. Alterar o intervalo da própria rotina viola essa restrição.",
+  "evidence": {
+    "blocking_reason": "A instrução da rotina gpt-spec-watch proíbe alteração de rotinas durante a execução. A ferramenta openbot.update_routine só permite ativar/desativar, não alterar intervalo. O ajuste requer ação manual na UI do OpenBot.",
+    "routine_constraint": "Do not create, delete, or test routines, and do not change other routines, during this run.",
+    "approved_by_ceo": true,
+    "interval_change_attempted": false,
+    "alternative": "Ajuste manual do intervalo na UI do OpenBot (Server Settings > Routines > gpt-spec-watch > intervalo)"
+  },
+  "artifacts": ["results/ajustar-interval-gpt-spec-watch-2026-12-14-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:42:00Z",
+  "finished_at": "2026-12-23T17:43:00Z"
+}
