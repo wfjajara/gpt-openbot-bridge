@@ -1,0 +1,26 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "criar-ag05-enterprise-ecosystem-architect-2026-12-14",
+  "spec_path": "agents/specs/criar-ag05-enterprise-ecosystem-architect-2026-12-14.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "AG-05 criado com sucesso. ID: agent-803e65d0-9144-4d18-a2d8-d81d2f605af9. Nome: AG-05 — Enterprise & Ecosystem Architect. Access=full, Computer Use ativo. Mandato canônico aplicado. Readback confirmado.",
+  "evidence": {
+    "agent_created": true,
+    "agent_id": "agent-803e65d0-9144-4d18-a2d8-d81d2f605af9",
+    "agent_name": "AG-05 — Enterprise & Ecosystem Architect",
+    "agent_title": "Enterprise & Ecosystem Architect",
+    "access": "full",
+    "computer_use": true,
+    "provider": "opencode",
+    "model": "kilo/kilo-auto/free",
+    "notifications": true,
+    "readback_confirmed": true,
+    "restriction_complied": true
+  },
+  "artifacts": ["results/criar-ag05-enterprise-ecosystem-architect-2026-12-14-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:52:00Z",
+  "finished_at": "2026-12-23T17:53:00Z"
+}
