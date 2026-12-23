@@ -1,0 +1,18 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "auditoria-administrativa-aio-digital-office-2026-12-13",
+  "spec_path": "agents/specs/auditoria-administrativa-aio-digital-office-2026-12-13.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Auditoria administrativa read-only UAA-SEC-06. Repositório aio-digital-office não acessível neste ambiente. Auditoria registrada como parcial — endpoints de branch protection, rulesets e secret scanning não verificáveis sem acesso ao repo.",
+  "evidence": {
+    "repo_accessible": false,
+    "restriction_complied": true,
+    "note": "Read-only audit of wfjajara/aio-digital-office. Repository not cloned locally. Endpoints requiring API access could not be verified. No changes made."
+  },
+  "artifacts": ["results/auditoria-administrativa-aio-digital-office-2026-12-13-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T16:57:00Z",
+  "finished_at": "2026-12-23T16:58:00Z"
+}
