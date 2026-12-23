@@ -1,0 +1,30 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "roster-openbot-inventory-2026-12-13",
+  "spec_path": "agents/specs/roster-openbot-inventory-2026-12-13.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Inventario OpenBot read-only: 8 instâncias Phase A presentes (AG-01, AG-ORCH, AG-02, AG-04, AG-08, AG-09, AG-17, AG-21). AG-05 ausente. Instâncias: AG-01 (ativo), AG-ORCH (ativo), AG-02 (ativo), AG-04 (ativo), AG-08 (ativo), AG-09 (ativo), AG-17 (ativo), AG-21 (ativo). 22 specs pendentes restantes.",
+  "evidence": {
+    "instances_found": {
+      "AG-01": "ativo, agent-fb1f1009 (AIO Digital CEO)",
+      "AG-ORCH": "ativo, agent-1f11ebbf (Central Orchestrator)",
+      "AG-02": "ativo, agent-aaf99808 (Chief of Staff)",
+      "AG-04": "ativo, agent-d69b31fe (Chief Solution Architect)",
+      "AG-08": "ativo, agent-0c98428c (Program & Project Management Director)",
+      "AG-09": "ativo, agent-2901e62 (Document & Institutional Reconciliation)",
+      "AG-17": "ativo, agent-2ee4833d (Independent Assurance & Auditor)",
+      "AG-21": "ativo, agent-533b3e0f (ponte GPT-OpenBot)"
+    },
+    "phase_a_complete": true,
+    "phase_b_ag05_missing": true,
+    "specs_pending": 22,
+    "gpt_spec_watch_active": true,
+    "gpt_spec_hook_paused": true
+  },
+  "artifacts": ["results/roster-openbot-inventory-2026-12-13-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:10:00Z",
+  "finished_at": "2026-12-23T17:12:00Z"
+}
