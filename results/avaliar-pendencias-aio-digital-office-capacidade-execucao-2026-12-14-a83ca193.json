@@ -1,0 +1,20 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14",
+  "spec_path": "agents/specs/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "failed",
+  "summary": "Bloqueado: o repositório wfjajara/aio-digital-office e as fontes Notion referenciadas não estão acessíveis neste ambiente. A avaliação de pendências (M06, engenharia, manutenção, N4, reconciliação) não pôde ser executada.",
+  "evidence": {
+    "repo_accessible": false,
+    "notion_sources_accessible": false,
+    "blocking_reason": "Repositório aio-digital-office não clonado. Fontes Notion (canonical_security_record, repository_review, maintenance_record, n4_baseline_record) não acessíveis via ferramentas locais. A avaliação read-only de pendências não pôde ser executada.",
+    "restriction_complied": true,
+    "alternative": "Acessar repo aio-digital-office e fontes Notion via GitHub MCP / Notion MCP para avaliar pendências"
+  },
+  "artifacts": ["results/avaliar-pendencias-aio-digital-office-capacidade-execucao-2026-12-14-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:50:00Z",
+  "finished_at": "2026-12-23T17:51:00Z"
+}
