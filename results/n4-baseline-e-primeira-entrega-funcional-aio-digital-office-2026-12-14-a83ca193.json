@@ -1,0 +1,19 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14",
+  "spec_path": "agents/specs/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "failed",
+  "summary": "Bloqueado: o repositório wfjajara/aio-digital-office não está clonado localmente. A baseline N4 (M01-M14) e a primeira entrega funcional não puderam ser executadas sem acesso ao repo canônico.",
+  "evidence": {
+    "repo_accessible": false,
+    "blocking_reason": "Repositório aio-digital-office não clonado. A baseline read-only (branches, PRs, workflows, checks, diretórios, commits) e a implementação da primeira entrega funcional isolada não puderam ser executadas. O spec exige acesso ao repo canônico, ambiente não produtivo e fonte comprovada.",
+    "restriction_complied": true,
+    "alternative": "Clonar repo aio-digital-office e executar baseline read-only + implementação isolada em branch de trabalho"
+  },
+  "artifacts": ["results/n4-baseline-e-primeira-entrega-funcional-aio-digital-office-2026-12-14-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:58:00Z",
+  "finished_at": "2026-12-23T17:59:00Z"
+}
