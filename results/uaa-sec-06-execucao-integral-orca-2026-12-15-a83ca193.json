@@ -1,0 +1,27 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "uaa-sec-06-execucao-integral-orca-2026-12-15",
+  "spec_path": "agents/specs/uaa-sec-06-execucao-integral-orca-2026-12-15.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "UAA-SEC-06 executada parcialmente via API GitHub pública. Repo wfjajara/aio-digital-office acessível (HEAD 3c2b2676, pushed 2026-12-21). PRs #45/#48/#49 lidos (todos closed, draft, não mergeados). Dependabot Alerts, automated-security-fixes, branch protection e security_and_analysis retornam 401 (requerem token GitHub; não acessíveis sem credenciais). F-SEC-PUB-06: 25 candidatos documentais identificados no PR #49. UAA-SEC-06 NÃO declarada concluída: itens inacessíveis pendentes (segurança do repo, Dependabot, branch protection).",
+  "evidence": {
+    "repo": "wfjajara/aio-digital-office",
+    "default_branch": "main",
+    "head_sha": "3c2b2676f97ecbacda4b10627dba82368c2dfb90",
+    "pushed_at": "2026-12-21T08:31:21Z",
+    "pr45": { "number": 45, "state": "closed", "draft": true, "mergeable_state": "dirty", "head": "19c6200c", "additions": 59, "deletions": 16, "changed_files": 3, "title": "SEC-06: validar remediações do workflow de sincronização" },
+    "pr48": { "number": 48, "state": "closed", "draft": true, "mergeable_state": "unstable", "mergeable": true, "head": "93000ba5c", "merge_commit_sha": "59bdcfba20e8a8ca40de93b3b4982f95e221cade", "additions": 119, "deletions": 28, "changed_files": 3, "title": "SEC-06: harden Dropbox report upload boundaries" },
+    "pr49": { "number": 49, "state": "closed", "draft": true, "mergeable_state": "unstable", "mergeable": true, "head": "e80d7fcc233b1e9eeaa75bf9fb682f6835e5ec79", "merge_commit_sha": "7ed5a49b47025121351e8bc486ba5a975022ba11", "additions": 24, "deletions": 0, "changed_files": 1, "title": "SEC-06: prepare sanitized public documentation extracts" },
+    "f_sec_pub_06": "25 candidatos documentais em docs/sources/.candidates/notion/ (PR #49)",
+    "security_controls": { "vulnerability_alerts": "401", "automated_security_fixes": "401", "branch_protection": "401", "security_and_analysis": "não retornado na resposta pública do repo" },
+    "blockers": [ "Dependabot Alerts: HTTP 401 (sem token GitHub)", "Secret Scanning / Push Protection: HTTP 401", "Branch protection: HTTP 401", "Testes seguros de PR: requerem clone local do repo (não disponível)" ],
+    "restriction_complied": true,
+    "uua_sec_06_status": "NÃO CONCLUÍDA (itens inacessíveis pendentes)"
+  },
+  "artifacts": ["results/uaa-sec-06-execucao-integral-orca-2026-12-15-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T18:15:00Z",
+  "finished_at": "2026-12-23T18:20:00Z"
+}
