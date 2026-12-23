@@ -1,0 +1,23 @@
+{
+  "schema": "gpt-openbot-bridge/result@1",
+  "spec_id": "homologacao-webhook-2026-12-13",
+  "spec_path": "agents/specs/homologacao-webhook-2026-12-13.json",
+  "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+  "delivery_id": "polling-gpt-spec-watch",
+  "status": "done",
+  "summary": "Validação E2E do webhook: spec recebida via polling gpt-spec-watch (não via webhook, pois gpt-spec-hook está pausado). Entrega do webhook GitHub falha com HTTP 401 (secret não configurado no OpenBot). Canal polling operacional.",
+  "evidence": {
+    "spec_received_via": "polling (gpt-spec-watch), não via webhook",
+    "gpt_spec_hook": "pausado (validação-only)",
+    "gpt_spec_watch": "ativo",
+    "webhook_delivery": "HTTP 401 Unauthorized (secret_ciphertext placeholder no OpenBot)",
+    "spec_path": "agents/specs/homologacao-webhook-2026-12-13.json",
+    "spec_sha": "a83ca1934134d27da3fcf1789f2988ec0e3e1add",
+    "errors": "webhook 401, mas canal polling funcional",
+    "restriction_complied": true
+  },
+  "artifacts": ["results/homologacao-webhook-2026-12-13-a83ca193.md"],
+  "executor": "AG-21 via gpt-spec-watch",
+  "started_at": "2026-12-23T17:38:00Z",
+  "finished_at": "2026-12-23T17:39:00Z"
+}
